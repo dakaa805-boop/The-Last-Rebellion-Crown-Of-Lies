@@ -13,11 +13,13 @@ public class PlayerCombat : MonoBehaviour
 
     private float nextAttackTime;
     private bool isInfused;
+    private CharacterStats characterStats;
 
     // Dipanggil oleh PlayerMagic
     public void SetArcaneInfusion(bool active)
     {
         isInfused = active;
+        
     }
 
     private void Update()
@@ -48,7 +50,9 @@ public class PlayerCombat : MonoBehaviour
 
         // Debug.Log("Sword detected colliders: " + hitEnemies.Length);
 
-        int totalDamage = attackDamage;
+        int totalDamage = characterStats != null
+            ? characterStats.AttackDamage
+            : attackDamage;
 
         if (isInfused)
         {
@@ -91,5 +95,13 @@ public class PlayerCombat : MonoBehaviour
         Gizmos.color = isInfused ? Color.cyan : Color.red;
         Gizmos.DrawWireSphere(attackPosition, 10.5f);
 
+    }
+
+    private void Awake()
+    {
+        characterStats = GetComponent<CharacterStats>();
+
+        if (characterStats == null)
+            characterStats = GetComponentInParent<CharacterStats>();
     }
 }

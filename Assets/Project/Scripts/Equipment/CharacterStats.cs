@@ -23,6 +23,8 @@ public class CharacterStats : MonoBehaviour
     public int Defense { get; private set; }
     public float MovementSpeed { get; private set; }
 
+    public int BaseMagicDamage => baseMagicDamage;
+
     private void Awake()
     {
         RecalculateStats();
@@ -58,13 +60,7 @@ public class CharacterStats : MonoBehaviour
     [ContextMenu("Test Equipment Bonus")]
     private void TestEquipmentBonus()
     {
-        SetEquipmentBonuses(
-            20,  // Health
-            10,  // Attack
-            10,  // Magic
-            5,   // Defense
-            0f  // Movement Speed
-        );
+        SetEquipmentBonuses(20, 10, 10, 5, 0f);
 
         Debug.Log(
             $"Max HP: {MaxHealth} | " +

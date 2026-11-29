@@ -1,6 +1,7 @@
 
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class EquipmentManager : MonoBehaviour
 {
@@ -13,25 +14,16 @@ public class EquipmentManager : MonoBehaviour
     [SerializeField] private EquipmentData testSword;
     [SerializeField] private EquipmentData testRobe;
 
-    [ContextMenu("Test Equip Items")]
-    private void TestEquipItems()
-    {
-        EquipItem(testSword);
-        EquipItem(testRobe);
-    }
+    [SerializeField] private ItemData testSwordItem;
+    [SerializeField] private ItemData testRobeItem;
 
-    [ContextMenu("Test Unequip Sword")]
-    private void TestUnequipSword()
-    {
-        UnequipItem(EquipmentType.Weapon);
-    }
+    public event Action OnEquipmentChanged;
 
     private CharacterStats characterStats;
 
     private void Awake()
     {
         characterStats = GetComponent<CharacterStats>();
-
         InitializeSlots();
     }
 
@@ -49,7 +41,8 @@ public class EquipmentManager : MonoBehaviour
                 equipmentSlots.Add(new EquipmentSlot
                 {
                     slotType = type,
-                    equippedItem = null
+                    equippedItem = null,
+                    inventoryItem = null
                 });
             }
         }
@@ -63,12 +56,28 @@ public class EquipmentManager : MonoBehaviour
 
         return slot != null ? slot.equippedItem : null;
     }
+    public ItemData GetEquippedInventoryItem(EquipmentType type)
+    {
+        EquipmentSlot slot = equipmentSlots.Find(
+            s => s.slotType == type
+        );
 
+        return slot != null ? slot.inventoryItem : null;
+    }
 
-    public bool EquipItem(EquipmentData equipment)
+   public bool EquipItem(EquipmentData equipment, ItemData sourceItem)
     {
         if (equipment == null)
+        {
+            Debug.LogError("EquipmentData kosong!");
             return false;
+        }
+
+        if (sourceItem == null)
+        {
+            Debug.LogError("ItemData kosong!");
+            return false;
+        }
 
         EquipmentSlot slot = equipmentSlots.Find(
             s => s.slotType == equipment.equipmentType
@@ -80,11 +89,13 @@ public class EquipmentManager : MonoBehaviour
             return false;
         }
 
-        slot.Equip(equipment);
+        slot.Equip(equipment, sourceItem);
+
+        Debug.Log("Equipment dipasang: " + equipment.equipmentName);
 
         RecalculateEquipmentStats();
+        OnEquipmentChanged?.Invoke();
 
-        Debug.Log("Equipped: " + equipment.equipmentName);
         return true;
     }
 
@@ -102,6 +113,7 @@ public class EquipmentManager : MonoBehaviour
         slot.Unequip();
 
         RecalculateEquipmentStats();
+        OnEquipmentChanged?.Invoke();
     }
 
     private void RecalculateEquipmentStats()
@@ -129,6 +141,11 @@ public class EquipmentManager : MonoBehaviour
             movementSpeed += item.bonusMovementSpeed;
         }
 
+        Debug.Log(
+            $"Equipment Bonus -> HP: {health}, " +
+            $"Attack: {attack}, Magic: {magic}, Defense: {defense}"
+        );
+
         characterStats.SetEquipmentBonuses(
             health,
             attack,
@@ -138,4 +155,18 @@ public class EquipmentManager : MonoBehaviour
         );
     }
 
+    [ContextMenu("Test Equip Items")]
+    private void TestEquipItems()
+    {
+        Debug.Log("TEST EQUIP DIPANGGIL!");
+
+        EquipItem(testSword, testSwordItem);
+        EquipItem(testRobe, testRobeItem);
+    }
+
+    [ContextMenu("Test Unequip Sword")]
+    private void TestUnequipSword()
+    {
+        UnequipItem(EquipmentType.Weapon);
+    }
 }

@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -11,6 +12,8 @@ public class Fireball : MonoBehaviour
     private Rigidbody2D rb;
     private bool hasHit;
 
+    public int BaseDamage => damage;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -19,8 +22,13 @@ public class Fireball : MonoBehaviour
     public void Initialize(Vector2 direction)
     {
         rb.linearVelocity = direction.normalized * speed;
-
         Destroy(gameObject, lifetime);
+    }
+
+    public void Initialize(Vector2 direction, int damageAmount)
+    {
+        damage = Mathf.Max(0, damageAmount);
+        Initialize(direction);
     }
 
     private void OnTriggerEnter2D(Collider2D other)

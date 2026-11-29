@@ -21,6 +21,10 @@ public class PlayerMagic : MonoBehaviour
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PlayerCombat playerCombat;
 
+    [Header("Magic Damage")]
+    [SerializeField] private int infusionBonusMagicDamage = 10;
+
+    private CharacterStats characterStats;
     private float nextFireballTime;
     private float infusionEndTime;
 
@@ -130,12 +134,27 @@ public class PlayerMagic : MonoBehaviour
 
         if (fireball != null)
         {
-            fireball.Initialize(direction);
-            Debug.Log("8. Fireball initialized!");
+            int finalDamage = fireball.BaseDamage;
+
+            if (characterStats != null)
+            {
+                finalDamage +=
+                    characterStats.MagicDamage -
+                    characterStats.BaseMagicDamage;
+            }
+
+            if (IsInfused)
+            {
+                finalDamage += infusionBonusMagicDamage;
+            }
+
+            fireball.Initialize(direction, finalDamage);
+
+            Debug.Log("Fireball Damage: " + finalDamage);
         }
         else
         {
-        Debug.LogError("9. Fireball script tidak ditemukan pada Prefab!");
+            Debug.LogError("Fireball script tidak ditemukan pada Prefab!");
         }
     }
 
@@ -164,5 +183,13 @@ public class PlayerMagic : MonoBehaviour
         {
             playerCombat.SetArcaneInfusion(false);
         }
+    }
+
+    private void Awake()
+    {
+        characterStats = GetComponent<CharacterStats>();
+
+        if (characterStats == null)
+            characterStats = GetComponentInParent<CharacterStats>();
     }
 }
