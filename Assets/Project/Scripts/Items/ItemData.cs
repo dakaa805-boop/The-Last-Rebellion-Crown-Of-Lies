@@ -1,6 +1,8 @@
 
 using UnityEngine;
 
+
+
 public enum ItemType
 {
     Consumable,
@@ -27,4 +29,8 @@ public class ItemData : ScriptableObject
     [Header("Item Settings")]
     public ItemType itemType;
     public int maxStack = 99;
+
+    [Header("Shop Settings")]
+    public int buyPrice = 0;
+    public int sellPrice = 0;
 }

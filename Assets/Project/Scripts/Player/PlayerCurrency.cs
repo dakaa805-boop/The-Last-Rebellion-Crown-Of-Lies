@@ -30,6 +30,29 @@ public class PlayerCurrency : MonoBehaviour
         Debug.Log("Current Gold: " + currentGold);
     }
 
+
+    public bool SpendGold(int amount)
+    {
+        if (amount <= 0)
+            return false;
+
+        if (currentGold < amount)
+        {
+            Debug.LogWarning("Not enough Gold!");
+            return false;
+        }
+
+        currentGold -= amount;
+
+        UpdateGoldUI();
+
+        Debug.Log("Gold spent: -" + amount);
+        Debug.Log("Current Gold: " + currentGold);
+
+        return true;
+    }
+
+
     public int GetGold()
     {
         return currentGold;

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7633250e1ae8c4a98f767224b0db91, type: 3}
+  m_Name: Equipment_ApprenticeRobe
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentData
+  equipmentID: armor_apprentice_robe
+  equipmentName: Apprentice Robe
+  description: 
+  equipmentType: 2
+  icon: {fileID: 0}
+  bonusHealth: 20
+  bonusAttackDamage: 0
+  bonusMagicDamage: 10
+  bonusDefense: 5
+  bonusMovementSpeed: 0

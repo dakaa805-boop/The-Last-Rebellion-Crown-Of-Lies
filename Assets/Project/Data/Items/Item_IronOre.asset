@@ -18,3 +18,5 @@ MonoBehaviour:
   icon: {fileID: 0}
   itemType: 1
   maxStack: 99
+  buyPrice: 25
+  sellPrice: 10
