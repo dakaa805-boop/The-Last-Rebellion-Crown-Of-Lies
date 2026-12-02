@@ -10,6 +10,7 @@ public class PlayerCombat : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private PlayerController playerController;
+    [SerializeField] private CharacterStats characterStats;
 
     private float nextAttackTime;
     private bool isInfused;
@@ -28,6 +29,15 @@ public class PlayerCombat : MonoBehaviour
         }
     }
 
+    private void Awake()
+    {
+        if (characterStats == null)
+            characterStats = GetComponent<CharacterStats>();
+
+        if (characterStats == null)
+            characterStats = GetComponentInParent<CharacterStats>();
+    }
+
     private void Attack()
     {
         if (Time.time < nextAttackTime)
@@ -44,11 +54,14 @@ public class PlayerCombat : MonoBehaviour
 
         Collider2D[] hitEnemies =
             Physics2D.OverlapCircleAll(attackPosition, 10.5f);
-         
+
 
         // Debug.Log("Sword detected colliders: " + hitEnemies.Length);
 
-        int totalDamage = attackDamage;
+
+        int totalDamage = characterStats != null
+            ? characterStats.AttackDamage
+            : attackDamage;
 
         if (isInfused)
         {

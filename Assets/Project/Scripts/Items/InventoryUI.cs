@@ -18,7 +18,11 @@ public class InventoryUI : MonoBehaviour
             inventory.OnInventoryChanged += RefreshInventory;
         }
 
-        RefreshInventory();
+        // Refresh hanya jika slot sudah dibuat.
+        if (slotUI != null && inventory != null)
+        {
+            RefreshInventory();
+        }
     }
 
     private void OnDisable()

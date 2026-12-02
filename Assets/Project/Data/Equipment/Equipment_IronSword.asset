@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentData
   equipmentID: weapon_iron_sword
   equipmentName: Iron Sword
-  description: 
+  description: A basic sword forged from iron.
   equipmentType: 0
-  icon: {fileID: 0}
+  icon: {fileID: 642202547121085918, guid: 3579248f15d8ac247a6451412c681b7c, type: 3}
   bonusHealth: 0
   bonusAttackDamage: 10
   bonusMagicDamage: 0
