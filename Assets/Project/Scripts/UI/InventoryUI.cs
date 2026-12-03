@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 
 public class InventoryUI : MonoBehaviour
@@ -10,6 +11,7 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private InventorySlotUI slotPrefab;
 
     private InventorySlotUI[] slotUI;
+    public event System.Action<ItemData> OnEquipmentSelected;
 
     private void OnEnable()
     {
@@ -63,33 +65,43 @@ public class InventoryUI : MonoBehaviour
                 slotContainer
             );
 
+            slotUI[i].OnEquipmentSelected += HandleEquipmentSelected;
+
+
             slotUI[i].ClearSlot();
         }
 
         Debug.Log("Created " + slotCount + " inventory slots.");
     }
 
+    private void HandleEquipmentSelected(ItemData item)
+    {
+        OnEquipmentSelected?.Invoke(item);
+
+        Debug.Log("Inventory selected equipment: " + item.itemName);
+    }
+
     public void RefreshInventory()
     {
         Debug.Log("INVENTORY UI REFRESH CALLED");
 
-    if (slotUI == null || inventory == null)
-    {
-        Debug.LogWarning(
-            "Inventory UI belum siap atau Inventory kosong!"
-        );
-        return;
-    }
+        if (slotUI == null || inventory == null)
+        {
+            Debug.LogWarning(
+                "Inventory UI belum siap atau Inventory kosong!"
+            );
+            return;
+        }
 
-    Debug.Log("Inventory ID: " + inventory.GetEntityId());
+        Debug.Log("Inventory ID: " + inventory.GetEntityId());
 
-    for (int i = 0; i < slotUI.Length; i++)
-    {
-        slotUI[i].UpdateSlot(
-            inventory.Slots[i],
-            itemUsage
-        );
+        for (int i = 0; i < slotUI.Length; i++)
+        {
+            slotUI[i].UpdateSlot(
+                inventory.Slots[i],
+                itemUsage
+            );
+        }
+        Debug.Log("InventoryUI ID: " + inventory.GetEntityId());
     }
-    Debug.Log("InventoryUI ID: " + inventory.GetEntityId());
-}
 }

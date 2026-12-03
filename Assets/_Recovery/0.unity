@@ -6956,8 +6956,6 @@ MonoBehaviour:
     equippedItem: {fileID: 11400000, guid: dbbb32d089ac47b4b91639ee527a57ea, type: 2}
   - slotType: 2
     equippedItem: {fileID: 11400000, guid: ff7a56813daaa5b4bb2cfc46249429b9, type: 2}
-  testSword: {fileID: 11400000, guid: dbbb32d089ac47b4b91639ee527a57ea, type: 2}
-  testRobe: {fileID: 11400000, guid: ff7a56813daaa5b4bb2cfc46249429b9, type: 2}
 --- !u!1 &1348195555
 GameObject:
   m_ObjectHideFlags: 0
@@ -9400,6 +9398,8 @@ MonoBehaviour:
   equipmentManager: {fileID: 1322907041}
   equipmentPanel: {fileID: 1130331412}
   closeButton: {fileID: 1278979386}
+  inventoryUI: {fileID: 365523962}
+  inventorySystem: {fileID: 1322907038}
   weaponSlot: {fileID: 913989711}
   helmetSlot: {fileID: 2078450508}
   armorSlot: {fileID: 406733493}
@@ -9413,6 +9413,8 @@ MonoBehaviour:
   detailTitle: {fileID: 1837138659}
   detailDescription: {fileID: 1260156296}
   detailStats: {fileID: 1420799567}
+  equipButton: {fileID: 243714816}
+  unequipButton: {fileID: 1470755747}
 --- !u!1 &2014544603
 GameObject:
   m_ObjectHideFlags: 0

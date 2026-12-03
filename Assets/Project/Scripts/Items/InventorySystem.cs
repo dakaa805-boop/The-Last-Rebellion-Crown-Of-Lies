@@ -145,6 +145,32 @@ public class InventorySystem : MonoBehaviour
         return true;
     }
 
+
+    public bool AddItemCapacityCheck(ItemData item, int amount = 1)
+    {
+        if (item == null || amount <= 0 || item.maxStack <= 0)
+            return false;
+
+        int availableSpace = 0;
+
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot.IsEmpty())
+            {
+                availableSpace += item.maxStack;
+            }
+            else if (slot.item == item)
+            {
+                availableSpace += slot.RemainingSpace();
+            }
+
+            if (availableSpace >= amount)
+                return true;
+        }
+
+        return availableSpace >= amount;
+    }
+
     public int GetItemCount(ItemData item)
     {
         if (item == null)

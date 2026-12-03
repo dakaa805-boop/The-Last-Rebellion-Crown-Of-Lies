@@ -6,43 +6,21 @@ public class EquipmentManager : MonoBehaviour
 {
     [Header("Equipment Slots")]
     [SerializeField]
-    private List<EquipmentSlot> equipmentSlots =
-        new List<EquipmentSlot>();
-
-    [Header("Testing")]
-    [SerializeField] private EquipmentData testSword;
-    [SerializeField] private EquipmentData testRobe;
-
-    [ContextMenu("Test Equip Items")]
-    private void TestEquipItems()
-    {
-        EquipItem(testSword);
-        EquipItem(testRobe);
-    }
-
-    [ContextMenu("Test Unequip Sword")]
-    private void TestUnequipSword()
-    {
-        UnequipItem(EquipmentType.Weapon);
-    }
+    private List<EquipmentSlot> equipmentSlots = new List<EquipmentSlot>();
 
     private CharacterStats characterStats;
 
     private void Awake()
     {
         characterStats = GetComponent<CharacterStats>();
-
         InitializeSlots();
     }
 
     private void InitializeSlots()
     {
-        foreach (EquipmentType type in
-                 System.Enum.GetValues(typeof(EquipmentType)))
+        foreach (EquipmentType type in System.Enum.GetValues(typeof(EquipmentType)))
         {
-            bool slotExists = equipmentSlots.Exists(
-                s => s.slotType == type
-            );
+            bool slotExists = equipmentSlots.Exists(s => s.slotType == type);
 
             if (!slotExists)
             {
@@ -57,51 +35,109 @@ public class EquipmentManager : MonoBehaviour
 
     public EquipmentData GetEquippedItem(EquipmentType type)
     {
-        EquipmentSlot slot = equipmentSlots.Find(
-            s => s.slotType == type
-        );
-
+        EquipmentSlot slot = equipmentSlots.Find(s => s.slotType == type);
         return slot != null ? slot.equippedItem : null;
     }
 
-
-    public bool EquipItem(EquipmentData equipment)
+    public bool EquipFromInventory(ItemData item, InventorySystem inventory)
     {
-        if (equipment == null)
+        if (item == null || inventory == null)
             return false;
+
+        EquipmentData equipment = item.equipmentData;
+
+        if (item.itemType != ItemType.Equipment || equipment == null)
+        {
+            Debug.LogWarning("Invalid equipment item!");
+            return false;
+        }
+
+        if (inventory.GetItemCount(item) < 1)
+        {
+            Debug.LogWarning("Equipment not found in inventory!");
+            return false;
+        }
 
         EquipmentSlot slot = equipmentSlots.Find(
             s => s.slotType == equipment.equipmentType
         );
 
         if (slot == null)
-        {
-            Debug.LogWarning("Equipment slot not found!");
             return false;
+
+        EquipmentData previousEquipment = slot.equippedItem;
+        ItemData previousItem = previousEquipment != null
+            ? previousEquipment.inventoryItem
+            : null;
+
+        // Check whether the old equipment can be returned.
+        if (previousEquipment != null)
+        {
+            if (previousItem == null)
+            {
+                Debug.LogError("Previous equipment has no Inventory Item reference!");
+                return false;
+            }
+
+            if (!inventory.AddItemCapacityCheck(previousItem, 1))
+            {
+                Debug.LogWarning("Inventory is full!");
+                return false;
+            }
+        }
+
+        // Remove the selected item first.
+        if (!inventory.RemoveItem(item, 1))
+            return false;
+
+        // Return the previous equipment.
+        if (previousItem != null)
+        {
+            if (!inventory.AddItem(previousItem, 1))
+            {
+                inventory.AddItem(item, 1);
+                Debug.LogError("Could not return previous equipment!");
+                return false;
+            }
         }
 
         slot.Equip(equipment);
-
         RecalculateEquipmentStats();
 
-        Debug.Log("Equipped: " + equipment.equipmentName);
+        Debug.Log("Equipped from inventory: " + equipment.equipmentName);
+
         return true;
     }
 
-    public void UnequipItem(EquipmentType type)
+    public bool UnequipToInventory(EquipmentType type, InventorySystem inventory)
     {
-        EquipmentSlot slot = equipmentSlots.Find(
-            s => s.slotType == type
-        );
+        if (inventory == null)
+            return false;
+
+        EquipmentSlot slot = equipmentSlots.Find(s => s.slotType == type);
 
         if (slot == null || slot.IsEmpty())
-            return;
+            return false;
 
-        Debug.Log("Unequipped: " + slot.equippedItem.equipmentName);
+        EquipmentData equipment = slot.equippedItem;
+        ItemData inventoryItem = equipment.inventoryItem;
+
+        if (inventoryItem == null)
+        {
+            Debug.LogError("Equipment has no Inventory Item reference!");
+            return false;
+        }
+
+        // Add to inventory before removing from equipment.
+        if (!inventory.AddItem(inventoryItem, 1))
+            return false;
 
         slot.Unequip();
-
         RecalculateEquipmentStats();
+
+        Debug.Log("Unequipped to inventory: " + equipment.equipmentName);
+
+        return true;
     }
 
     private void RecalculateEquipmentStats()
@@ -137,5 +173,4 @@ public class EquipmentManager : MonoBehaviour
             movementSpeed
         );
     }
-
 }

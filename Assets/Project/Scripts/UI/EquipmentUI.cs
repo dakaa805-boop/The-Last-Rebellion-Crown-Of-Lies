@@ -10,6 +10,12 @@ public class EquipmentUI : MonoBehaviour
     [SerializeField] private GameObject equipmentPanel;
     [SerializeField] private Button closeButton;
 
+    [Header("Inventory Integration")]
+    [SerializeField] private InventoryUI inventoryUI;
+    [SerializeField] private InventorySystem inventorySystem;
+
+    private ItemData selectedItem;
+
     [Header("Equipment Slot Buttons")]
     [SerializeField] private Button weaponSlot;
     [SerializeField] private Button helmetSlot;
@@ -29,10 +35,36 @@ public class EquipmentUI : MonoBehaviour
     [SerializeField] private TMP_Text detailDescription;
     [SerializeField] private TMP_Text detailStats;
 
+    [Header("Action Buttons")]
+    [SerializeField] private Button equipButton;
+    [SerializeField] private Button unequipButton;
+
+    private EquipmentType selectedEquipmentType;
+
     private void Start()
     {
         if (closeButton != null)
             closeButton.onClick.AddListener(CloseEquipmentUI);
+
+        if (inventoryUI != null)
+        {
+            inventoryUI.OnEquipmentSelected += HandleEquipmentSelected;
+        }
+        else
+        {
+            Debug.LogError("InventoryUI reference is missing!");
+        }
+
+        if (equipButton != null)
+            equipButton.onClick.AddListener(EquipSelectedItem);
+
+        if (unequipButton != null)
+            unequipButton.onClick.AddListener(UnequipSelectedItem);
+
+        if (inventoryUI != null)
+            inventoryUI.OnEquipmentSelected += HandleEquipmentSelected;
+        else
+            Debug.LogError("InventoryUI reference is missing!");
 
         weaponSlot?.onClick.AddListener(
             () => DisplayEquipmentDetails(EquipmentType.Weapon));
@@ -54,6 +86,14 @@ public class EquipmentUI : MonoBehaviour
 
         if (equipmentPanel != null)
             equipmentPanel.SetActive(false);
+
+        UpdateActionButtons(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (inventoryUI != null)
+            inventoryUI.OnEquipmentSelected -= HandleEquipmentSelected;
     }
 
     private void Update()
@@ -64,8 +104,7 @@ public class EquipmentUI : MonoBehaviour
 
     public void ToggleEquipmentUI()
     {
-        if (equipmentPanel == null)
-            return;
+        if (equipmentPanel == null) return;
 
         if (equipmentPanel.activeSelf)
             CloseEquipmentUI();
@@ -75,8 +114,7 @@ public class EquipmentUI : MonoBehaviour
 
     public void OpenEquipmentUI()
     {
-        if (equipmentPanel == null)
-            return;
+        if (equipmentPanel == null) return;
 
         equipmentPanel.SetActive(true);
         RefreshEquipmentUI();
@@ -86,6 +124,32 @@ public class EquipmentUI : MonoBehaviour
     {
         if (equipmentPanel != null)
             equipmentPanel.SetActive(false);
+    }
+
+    private void HandleEquipmentSelected(ItemData item)
+    {
+        if (item == null || item.equipmentData == null)
+        {
+            Debug.LogWarning("Selected item has no EquipmentData!");
+            return;
+        }
+
+        selectedItem = item;
+
+        EquipmentData equipment = item.equipmentData;
+
+        detailTitle.text = equipment.equipmentName;
+        detailDescription.text = equipment.description;
+
+        detailStats.text =
+            "HP: +" + equipment.bonusHealth +
+            "\nAttack: +" + equipment.bonusAttackDamage +
+            "\nMagic: +" + equipment.bonusMagicDamage +
+            "\nDefense: +" + equipment.bonusDefense +
+            "\nMovement Speed: +" + equipment.bonusMovementSpeed;
+
+        selectedEquipmentType = item.equipmentData.equipmentType;
+        UpdateActionButtons(true);
     }
 
     public void RefreshEquipmentUI()
@@ -102,8 +166,7 @@ public class EquipmentUI : MonoBehaviour
         if (icon == null || equipmentManager == null)
             return;
 
-        EquipmentData item =
-            equipmentManager.GetEquippedItem(type);
+        EquipmentData item = equipmentManager.GetEquippedItem(type);
 
         if (item != null && item.icon != null)
         {
@@ -119,11 +182,9 @@ public class EquipmentUI : MonoBehaviour
 
     private void DisplayEquipmentDetails(EquipmentType type)
     {
-        if (equipmentManager == null)
-            return;
+        if (equipmentManager == null) return;
 
-        EquipmentData item =
-            equipmentManager.GetEquippedItem(type);
+        EquipmentData item = equipmentManager.GetEquippedItem(type);
 
         if (item == null)
         {
@@ -131,8 +192,7 @@ public class EquipmentUI : MonoBehaviour
                 detailTitle.text = "Empty Slot";
 
             if (detailDescription != null)
-                detailDescription.text =
-                    "No equipment is currently equipped.";
+                detailDescription.text = "No equipment is currently equipped.";
 
             if (detailStats != null)
                 detailStats.text = "";
@@ -155,6 +215,13 @@ public class EquipmentUI : MonoBehaviour
                 "\nDefense: +" + item.bonusDefense +
                 "\nMovement Speed: +" + item.bonusMovementSpeed;
         }
+
+        selectedItem = null;
+        selectedEquipmentType = type;
+
+
+        UpdateActionButtons(item != null);
+
     }
 
     private void ShowDefaultDetails()
@@ -168,5 +235,62 @@ public class EquipmentUI : MonoBehaviour
 
         if (detailStats != null)
             detailStats.text = "No equipment selected.";
+    }
+
+    private void EquipSelectedItem()
+    {
+        if (selectedItem == null ||
+            equipmentManager == null ||
+            inventorySystem == null)
+            return;
+
+        bool success = equipmentManager.EquipFromInventory(
+            selectedItem,
+            inventorySystem
+        );
+
+        if (success)
+        {
+            selectedItem = null;
+
+            RefreshEquipmentUI();
+
+            if (inventoryUI != null)
+                inventoryUI.RefreshInventory();
+
+            ShowDefaultDetails();
+            UpdateActionButtons(false);
+        }
+    }
+
+    private void UnequipSelectedItem()
+    {
+        if (equipmentManager == null || inventorySystem == null)
+            return;
+
+        bool success = equipmentManager.UnequipToInventory(
+            selectedEquipmentType,
+            inventorySystem
+        );
+
+        if (success)
+        {
+            RefreshEquipmentUI();
+
+            if (inventoryUI != null)
+                inventoryUI.RefreshInventory();
+
+            ShowDefaultDetails();
+            UpdateActionButtons(false);
+        }
+    }
+
+    private void UpdateActionButtons(bool showEquip)
+    {
+        if (equipButton != null)
+            equipButton.gameObject.SetActive(showEquip);
+
+        if (unequipButton != null)
+            unequipButton.gameObject.SetActive(!showEquip);
     }
 }

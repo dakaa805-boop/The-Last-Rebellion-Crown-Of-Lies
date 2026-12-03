@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -13,11 +14,13 @@ public class InventorySlotUI : MonoBehaviour
     private ItemData currentItem;
     private ItemUsageSystem itemUsage;
 
+    public event Action<ItemData> OnEquipmentSelected;
+
     private void Awake()
     {
         if (slotButton != null)
         {
-            slotButton.onClick.AddListener(UseCurrentItem);
+            slotButton.onClick.AddListener(OnSlotClicked);
         }
     }
 
@@ -41,11 +44,26 @@ public class InventorySlotUI : MonoBehaviour
             itemIcon.enabled = currentItem.icon != null;
         }
 
-       if (quantityText != null)
+        if (quantityText != null)
         {
             quantityText.text = slot.quantity.ToString();
             quantityText.enabled = true;
         }
+    }
+
+    private void OnSlotClicked()
+    {
+        if (currentItem == null)
+            return;
+
+        if (currentItem.itemType == ItemType.Equipment)
+        {
+            OnEquipmentSelected?.Invoke(currentItem);
+            Debug.Log("Equipment selected: " + currentItem.itemName);
+            return;
+        }
+
+        UseCurrentItem();
     }
 
     private void UseCurrentItem()

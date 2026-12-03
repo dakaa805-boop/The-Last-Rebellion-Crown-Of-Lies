@@ -30,6 +30,9 @@ public class ItemData : ScriptableObject
     public ItemType itemType;
     public int maxStack = 99;
 
+    [Header("Equipment Link")]
+    public EquipmentData equipmentData;
+
     [Header("Shop Settings")]
     public int buyPrice = 0;
     public int sellPrice = 0;

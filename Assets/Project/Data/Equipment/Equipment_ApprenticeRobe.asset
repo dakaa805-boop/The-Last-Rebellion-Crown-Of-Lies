@@ -22,3 +22,4 @@ MonoBehaviour:
   bonusMagicDamage: 10
   bonusDefense: 5
   bonusMovementSpeed: 0
+  inventoryItem: {fileID: 11400000, guid: 67392ee343631644eb0cc75446b3fa19, type: 2}

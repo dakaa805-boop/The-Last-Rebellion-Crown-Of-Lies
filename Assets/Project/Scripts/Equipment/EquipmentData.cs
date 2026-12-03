@@ -34,4 +34,7 @@ public class EquipmentData : ScriptableObject
     public int bonusDefense;
 
     public float bonusMovementSpeed;
+
+    [Header("Inventory Integration")]
+    public ItemData inventoryItem;
 }
