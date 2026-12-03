@@ -9,8 +9,10 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private ItemUsageSystem itemUsage;
     [SerializeField] private Transform slotContainer;
     [SerializeField] private InventorySlotUI slotPrefab;
+    [SerializeField] private ItemTooltipUI tooltipUI;
 
     private InventorySlotUI[] slotUI;
+    private InventorySlotUI selectedSlot;
     public event System.Action<ItemData> OnEquipmentSelected;
 
     private void OnEnable()
@@ -65,9 +67,9 @@ public class InventoryUI : MonoBehaviour
                 slotContainer
             );
 
+            slotUI[i].SetTooltip(tooltipUI);
+            slotUI[i].OnSlotSelected += SelectSlot;
             slotUI[i].OnEquipmentSelected += HandleEquipmentSelected;
-
-
             slotUI[i].ClearSlot();
         }
 
@@ -101,7 +103,27 @@ public class InventoryUI : MonoBehaviour
                 inventory.Slots[i],
                 itemUsage
             );
+            if (selectedSlot != null && !selectedSlot.HasItem)
+            {
+                selectedSlot.SetSelected(false);
+                selectedSlot = null;
+            }
         }
         Debug.Log("InventoryUI ID: " + inventory.GetEntityId());
+    }
+    public void SetTooltip(ItemTooltipUI tooltip)
+    {
+        tooltipUI = tooltip;
+    }
+    public void SelectSlot(InventorySlotUI slot)
+    {
+        if (slot == null)
+            return;
+
+        if (selectedSlot != null)
+            selectedSlot.SetSelected(false);
+
+        selectedSlot = slot;
+        selectedSlot.SetSelected(true);
     }
 }

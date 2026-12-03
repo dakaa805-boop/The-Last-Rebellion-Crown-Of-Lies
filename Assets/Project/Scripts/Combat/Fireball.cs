@@ -16,8 +16,10 @@ public class Fireball : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-    public void Initialize(Vector2 direction)
+    public void Initialize(Vector2 direction, int newDamage)
     {
+        damage = Mathf.Max(0, newDamage);
+
         rb.linearVelocity = direction.normalized * speed;
 
         Destroy(gameObject, lifetime);

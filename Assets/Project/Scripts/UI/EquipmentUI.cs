@@ -49,22 +49,18 @@ public class EquipmentUI : MonoBehaviour
         if (inventoryUI != null)
         {
             inventoryUI.OnEquipmentSelected += HandleEquipmentSelected;
+            Debug.Log("EquipmentUI subscribed to InventoryUI event!");
         }
         else
         {
             Debug.LogError("InventoryUI reference is missing!");
         }
-
         if (equipButton != null)
             equipButton.onClick.AddListener(EquipSelectedItem);
 
         if (unequipButton != null)
             unequipButton.onClick.AddListener(UnequipSelectedItem);
 
-        if (inventoryUI != null)
-            inventoryUI.OnEquipmentSelected += HandleEquipmentSelected;
-        else
-            Debug.LogError("InventoryUI reference is missing!");
 
         weaponSlot?.onClick.AddListener(
             () => DisplayEquipmentDetails(EquipmentType.Weapon));
@@ -87,7 +83,7 @@ public class EquipmentUI : MonoBehaviour
         if (equipmentPanel != null)
             equipmentPanel.SetActive(false);
 
-        UpdateActionButtons(false);
+        UpdateActionButtons(false, false);
     }
 
     private void OnDestroy()
@@ -128,6 +124,9 @@ public class EquipmentUI : MonoBehaviour
 
     private void HandleEquipmentSelected(ItemData item)
     {
+        Debug.Log("EQUIPMENT UI RECEIVED: " +
+            (item != null ? item.itemName : "NULL"));
+
         if (item == null || item.equipmentData == null)
         {
             Debug.LogWarning("Selected item has no EquipmentData!");
@@ -149,9 +148,8 @@ public class EquipmentUI : MonoBehaviour
             "\nMovement Speed: +" + equipment.bonusMovementSpeed;
 
         selectedEquipmentType = item.equipmentData.equipmentType;
-        UpdateActionButtons(true);
+        UpdateActionButtons(true, false);
     }
-
     public void RefreshEquipmentUI()
     {
         UpdateSlot(EquipmentType.Weapon, weaponIcon);
@@ -216,12 +214,13 @@ public class EquipmentUI : MonoBehaviour
                 "\nMovement Speed: +" + item.bonusMovementSpeed;
         }
 
-        selectedItem = null;
         selectedEquipmentType = type;
 
 
-        UpdateActionButtons(item != null);
-
+        UpdateActionButtons(
+            selectedItem != null,
+            selectedItem == null && item != null
+        );
     }
 
     private void ShowDefaultDetails()
@@ -239,10 +238,27 @@ public class EquipmentUI : MonoBehaviour
 
     private void EquipSelectedItem()
     {
-        if (selectedItem == null ||
-            equipmentManager == null ||
-            inventorySystem == null)
+        Debug.Log("EQUIP BUTTON CLICKED!");
+
+        if (selectedItem == null)
+        {
+            Debug.LogError("No equipment selected!");
             return;
+        }
+
+        if (equipmentManager == null)
+        {
+            Debug.LogError("EquipmentManager reference is missing!");
+            return;
+        }
+
+        if (inventorySystem == null)
+        {
+            Debug.LogError("InventorySystem reference is missing!");
+            return;
+        }
+
+        Debug.Log("Attempting to equip: " + selectedItem.itemName);
 
         bool success = equipmentManager.EquipFromInventory(
             selectedItem,
@@ -251,6 +267,8 @@ public class EquipmentUI : MonoBehaviour
 
         if (success)
         {
+            Debug.Log("EQUIP SUCCESSFUL!");
+
             selectedItem = null;
 
             RefreshEquipmentUI();
@@ -259,7 +277,11 @@ public class EquipmentUI : MonoBehaviour
                 inventoryUI.RefreshInventory();
 
             ShowDefaultDetails();
-            UpdateActionButtons(false);
+            UpdateActionButtons(false, false);
+        }
+        else
+        {
+            Debug.LogError("EQUIP FAILED! Check EquipmentManager logs.");
         }
     }
 
@@ -281,16 +303,16 @@ public class EquipmentUI : MonoBehaviour
                 inventoryUI.RefreshInventory();
 
             ShowDefaultDetails();
-            UpdateActionButtons(false);
+            UpdateActionButtons(false, false);
         }
     }
 
-    private void UpdateActionButtons(bool showEquip)
+    private void UpdateActionButtons(bool showEquip, bool showUnequip)
     {
         if (equipButton != null)
             equipButton.gameObject.SetActive(showEquip);
 
         if (unequipButton != null)
-            unequipButton.gameObject.SetActive(!showEquip);
+            unequipButton.gameObject.SetActive(showUnequip);
     }
 }

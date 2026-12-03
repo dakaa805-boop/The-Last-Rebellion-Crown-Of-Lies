@@ -12,6 +12,8 @@ public class PlayerMagic : MonoBehaviour
     [SerializeField] private float fireballCost = 20f;
     [SerializeField] private float fireballCooldown = 1.5f;
     [SerializeField] private float fireballSpawnDistance = 0.7f;
+    [SerializeField] private int baseFireballDamage = 15;
+    [SerializeField] private int infusionBonusDamage = 10;
 
     [Header("Arcane Infusion")]
     [SerializeField] private float infusionCost = 30f;
@@ -20,6 +22,7 @@ public class PlayerMagic : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PlayerCombat playerCombat;
+    [SerializeField] private CharacterStats characterStats;
 
     private float nextFireballTime;
     private float infusionEndTime;
@@ -130,8 +133,31 @@ public class PlayerMagic : MonoBehaviour
 
         if (fireball != null)
         {
-            fireball.Initialize(direction);
-            Debug.Log("8. Fireball initialized!");
+            if (characterStats == null)
+            {
+                Debug.LogError("CharacterStats belum dipasang!");
+                Destroy(projectile);
+                return;
+            }
+
+            int finalDamage =
+                baseFireballDamage +
+                characterStats.MagicDamageBonus;
+                
+                Debug.Log(
+                    $"Magic Base: {baseFireballDamage} | " +
+                    $"Magic Stat: {characterStats.MagicDamage} | " +
+                    $"Equipment Bonus: {characterStats.MagicDamageBonus}"
+                );
+
+            if (IsInfused)
+            {
+                finalDamage += infusionBonusDamage;
+            }
+
+            fireball.Initialize(direction, finalDamage);
+
+            Debug.Log("Fireball Damage: " + finalDamage);
         }
         else
         {

@@ -172,5 +172,11 @@ public class EquipmentManager : MonoBehaviour
             defense,
             movementSpeed
         );
+        
+        Debug.Log(
+            $"Equipment Stats Applied | " +
+            $"Attack Bonus: {attack} | " +
+            $"Final Attack: {characterStats.AttackDamage}"
+        );
     }
 }

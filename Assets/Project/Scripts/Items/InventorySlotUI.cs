@@ -2,25 +2,44 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using TMPro;
 
-public class InventorySlotUI : MonoBehaviour
+public class InventorySlotUI : MonoBehaviour,
+    IPointerEnterHandler,
+    IPointerExitHandler
 {
+    
     [Header("UI References")]
     [SerializeField] private Image itemIcon;
     [SerializeField] private TMP_Text quantityText;
     [SerializeField] private Button slotButton;
+    [SerializeField] private Image selectionHighlight;
 
     private ItemData currentItem;
+    public bool HasItem => currentItem != null;
     private ItemUsageSystem itemUsage;
-
+    private int currentQuantity;
     public event Action<ItemData> OnEquipmentSelected;
+    public event Action<InventorySlotUI> OnSlotSelected;
+
+    [Header("Tooltip")]
+    [SerializeField] private ItemTooltipUI tooltipUI;
+    public void SetTooltip(ItemTooltipUI tooltip)
+    {
+        tooltipUI = tooltip;
+    }
 
     private void Awake()
     {
         if (slotButton != null)
         {
             slotButton.onClick.AddListener(OnSlotClicked);
+        }
+
+        if (selectionHighlight != null)
+        {
+        selectionHighlight.enabled = false;
         }
     }
 
@@ -37,7 +56,8 @@ public class InventorySlotUI : MonoBehaviour
         }
 
         currentItem = slot.item;
-
+        currentQuantity = slot.quantity;
+        
         if (itemIcon != null)
         {
             itemIcon.sprite = currentItem.icon;
@@ -51,20 +71,26 @@ public class InventorySlotUI : MonoBehaviour
         }
     }
 
+    
+    
     private void OnSlotClicked()
     {
         if (currentItem == null)
             return;
 
+        OnSlotSelected?.Invoke(this);
+
         if (currentItem.itemType == ItemType.Equipment)
         {
-            OnEquipmentSelected?.Invoke(currentItem);
             Debug.Log("Equipment selected: " + currentItem.itemName);
+            OnEquipmentSelected?.Invoke(currentItem);
             return;
         }
 
         UseCurrentItem();
     }
+
+
 
     private void UseCurrentItem()
     {
@@ -77,6 +103,7 @@ public class InventorySlotUI : MonoBehaviour
     public void ClearSlot()
     {
         currentItem = null;
+        currentQuantity = 0;
 
         if (itemIcon != null)
         {
@@ -89,5 +116,28 @@ public class InventorySlotUI : MonoBehaviour
             quantityText.text = "";
             quantityText.enabled = false;
         }
+        if (selectionHighlight != null)
+        {
+            selectionHighlight.enabled = false;
+        }
+    }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (currentItem == null || tooltipUI == null)
+            return;
+
+        tooltipUI.ShowTooltip(currentItem, currentQuantity);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (tooltipUI != null)
+            tooltipUI.HideTooltip();
+    }
+
+    public void SetSelected(bool selected)
+    {
+        if (selectionHighlight != null)
+            selectionHighlight.enabled = selected;
     }
 }

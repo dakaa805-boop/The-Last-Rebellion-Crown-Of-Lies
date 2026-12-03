@@ -11,6 +11,15 @@ public enum ItemType
     Special
 }
 
+public enum ItemRarity
+{
+    Common,
+    Uncommon,
+    Rare,
+    Epic,
+    Legendary
+}
+
 [CreateAssetMenu(
     fileName = "NewItem",
     menuName = "Crown of Ashes/Item Data"
@@ -29,6 +38,9 @@ public class ItemData : ScriptableObject
     [Header("Item Settings")]
     public ItemType itemType;
     public int maxStack = 99;
+
+    [Header("Rarity")]
+    public ItemRarity rarity = ItemRarity.Common;
 
     [Header("Equipment Link")]
     public EquipmentData equipmentData;

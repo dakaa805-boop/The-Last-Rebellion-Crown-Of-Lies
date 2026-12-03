@@ -20,6 +20,7 @@ public class CharacterStats : MonoBehaviour
     public int MaxHealth { get; private set; }
     public int AttackDamage { get; private set; }
     public int MagicDamage { get; private set; }
+    public int MagicDamageBonus => bonusMagicDamage;
     public int Defense { get; private set; }
     public float MovementSpeed { get; private set; }
 
