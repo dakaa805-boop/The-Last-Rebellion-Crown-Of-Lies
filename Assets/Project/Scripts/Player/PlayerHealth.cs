@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -5,44 +6,106 @@ using UnityEngine.SceneManagement;
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health Settings")]
-    public int maxHealth = 10000;
+    public int maxHealth = 100;
     public int currentHealth;
+
+    [Header("References")]
+    [SerializeField] private CharacterStats characterStats;
 
     [Header("UI")]
     public Slider healthBar;
+    public GameObject gameOverPanel;
 
     private bool isDead = false;
     private DamageFlash damageFlash;
-    public GameObject gameOverPanel;
+    private int lastKnownMaxHealth;
 
-    void Start()
+    private void Awake()
     {
-        currentHealth = maxHealth;
-        UpdateHealthBar();
+        if (characterStats == null)
+            characterStats = GetComponent<CharacterStats>();
+
+        if (characterStats == null)
+            Debug.LogError("CharacterStats not found on Player!");
+
         damageFlash = GetComponent<DamageFlash>();
-        gameOverPanel.SetActive(false);
     }
+
+    private void Start()
+    {
+        if (characterStats != null)
+            maxHealth = characterStats.MaxHealth;
+
+        currentHealth = maxHealth;
+        lastKnownMaxHealth = maxHealth;
+
+        UpdateHealthBar();
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+    }
+
+    private void Update()
+    {
+        SyncMaxHealth();
+    }
+
+    private void SyncMaxHealth()
+    {
+        if (characterStats == null)
+            return;
+
+        int newMaxHealth = characterStats.MaxHealth;
+
+        if (newMaxHealth == lastKnownMaxHealth)
+            return;
+
+        int difference = newMaxHealth - lastKnownMaxHealth;
+
+        maxHealth = newMaxHealth;
+        currentHealth = Mathf.Clamp(
+            currentHealth + difference,
+            0,
+            maxHealth
+        );
+
+        lastKnownMaxHealth = newMaxHealth;
+
+        UpdateHealthBar();
+
+        Debug.Log(
+            $"Player HP Updated: {currentHealth}/{maxHealth}"
+        );
+    }
+
 
     public void TakeDamage(int damage)
     {
         if (isDead) return;
 
-        currentHealth -= damage;
+        int defense = characterStats != null
+            ? characterStats.Defense
+            : 0;
+
+        int finalDamage = Mathf.Max(1, damage - defense);
+
+        currentHealth -= finalDamage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
         if (damageFlash != null)
-        {
             damageFlash.Flash();
-        }
 
         UpdateHealthBar();
 
-        Debug.Log("Player HP: " + currentHealth);
+        Debug.Log(
+            $"Incoming Damage: {damage} | " +
+            $"Defense: {defense} | " +
+            $"Final Damage: {finalDamage} | " +
+            $"Player HP: {currentHealth}"
+        );
 
         if (currentHealth <= 0)
-        {
             Die();
-        }
     }
 
     public void Heal(int amount)
@@ -55,7 +118,7 @@ public class PlayerHealth : MonoBehaviour
         UpdateHealthBar();
     }
 
-    void UpdateHealthBar()
+    private void UpdateHealthBar()
     {
         if (healthBar != null)
         {
@@ -64,16 +127,23 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    void Die()
+    private void Die()
     {
         isDead = true;
-        gameOverPanel.SetActive(true);
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(true);
+
         Time.timeScale = 0f;
+
         Debug.Log("PLAYER DEFEATED!");
     }
+
     public void RestartGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().buildIndex
+        );
     }
 }

@@ -16,6 +16,13 @@ public class EquipmentManager : MonoBehaviour
         InitializeSlots();
     }
 
+    private void Start()
+    {
+        RecalculateEquipmentStats();
+
+        Debug.Log("Initial Equipment Stats Applied!");
+    }
+
     private void InitializeSlots()
     {
         foreach (EquipmentType type in System.Enum.GetValues(typeof(EquipmentType)))
@@ -176,7 +183,9 @@ public class EquipmentManager : MonoBehaviour
         Debug.Log(
             $"Equipment Stats Applied | " +
             $"Attack Bonus: {attack} | " +
-            $"Final Attack: {characterStats.AttackDamage}"
+            $"Attack Bonus: {movementSpeed} | " +
+            $"Final Attack: {characterStats.AttackDamage} | " +
+            $"Final Attack: {characterStats.MovementSpeed}"
         );
     }
 }

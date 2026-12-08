@@ -18,6 +18,7 @@ MonoBehaviour:
   icon: {fileID: 0}
   itemType: 2
   maxStack: 1
+  rarity: 0
   equipmentData: {fileID: 11400000, guid: dbbb32d089ac47b4b91639ee527a57ea, type: 2}
   buyPrice: 100
   sellPrice: 50

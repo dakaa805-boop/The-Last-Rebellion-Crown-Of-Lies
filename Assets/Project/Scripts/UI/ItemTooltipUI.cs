@@ -32,20 +32,80 @@ public class ItemTooltipUI : MonoBehaviour
             UpdateTooltipPosition();
     }
 
+
     public void ShowTooltip(ItemData item, int quantity)
     {
         if (item == null || tooltipText == null)
             return;
 
         Color rarityColor = GetRarityColor(item.rarity);
-
         string colorHex = ColorUtility.ToHtmlStringRGB(rarityColor);
 
+        string displayName = item.itemName;
+        string displayDescription = item.description;
+        string additionalInfo = "";
+
+        if (item.itemType == ItemType.Relic && item.relicData != null)
+        {
+            RelicData relic = item.relicData;
+
+            if (!string.IsNullOrWhiteSpace(relic.relicName))
+                displayName = relic.relicName;
+
+            if (!string.IsNullOrWhiteSpace(relic.description))
+                displayDescription = relic.description;
+
+            additionalInfo += "\n\n<b>Relic Bonuses</b>\n";
+
+            bool hasBonus = false;
+
+            if (relic.bonusHealth != 0)
+            {
+                additionalInfo += $"Health: +{relic.bonusHealth}\n";
+                hasBonus = true;
+            }
+
+            if (relic.bonusAttackDamage != 0)
+            {
+                additionalInfo += $"Attack: +{relic.bonusAttackDamage}\n";
+                hasBonus = true;
+            }
+
+            if (relic.bonusMagicDamage != 0)
+            {
+                additionalInfo += $"Magic: +{relic.bonusMagicDamage}\n";
+                hasBonus = true;
+            }
+
+            if (relic.bonusDefense != 0)
+            {
+                additionalInfo += $"Defense: +{relic.bonusDefense}\n";
+                hasBonus = true;
+            }
+
+            if (relic.bonusMovementSpeed != 0)
+            {
+                additionalInfo +=
+                    $"Movement Speed: +{relic.bonusMovementSpeed:0.##}\n";
+                hasBonus = true;
+            }
+
+            if (!hasBonus)
+                additionalInfo += "No stat bonuses\n";
+
+            if (!string.IsNullOrWhiteSpace(relic.passiveEffectDescription))
+            {
+                additionalInfo +=
+                    $"\n<b>Special Ability</b>\n{relic.passiveEffectDescription}\n";
+            }
+        }
+
         tooltipText.text =
-            $"<b><color=#{colorHex}>{item.itemName}</color></b>\n" +
+            $"<b><color=#{colorHex}>{displayName}</color></b>\n" +
             $"<color=#{colorHex}>{item.rarity}</color>\n\n" +
             $"<color=#FFD700>{item.itemType}</color>\n\n" +
-            $"{item.description}\n\n" +
+            $"{displayDescription}" +
+            $"{additionalInfo}\n" +
             $"Quantity: {quantity}";
 
         gameObject.SetActive(true);

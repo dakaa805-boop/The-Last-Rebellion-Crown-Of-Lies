@@ -29,6 +29,7 @@ public class PlayerMagic : MonoBehaviour
 
     public float CurrentMana => currentMana;
     public float MaxMana => maxMana;
+
     public void RestoreMana(float amount)
     {
         if (amount <= 0)
@@ -140,24 +141,21 @@ public class PlayerMagic : MonoBehaviour
                 return;
             }
 
-            int finalDamage =
-                baseFireballDamage +
-                characterStats.MagicDamageBonus;
-                
-                Debug.Log(
-                    $"Magic Base: {baseFireballDamage} | " +
-                    $"Magic Stat: {characterStats.MagicDamage} | " +
-                    $"Equipment Bonus: {characterStats.MagicDamageBonus}"
-                );
+            int finalDamage = baseFireballDamage + characterStats.MagicDamage;
+
 
             if (IsInfused)
             {
                 finalDamage += infusionBonusDamage;
             }
 
-            fireball.Initialize(direction, finalDamage);
+            Debug.Log(
+                $"Fireball Damage: {finalDamage} | " +
+                $"Magic Stat: {characterStats.MagicDamage} | " +
+                $"Infused: {IsInfused}"
+            );
 
-            Debug.Log("Fireball Damage: " + finalDamage);
+            fireball.Initialize(direction, finalDamage);
         }
         else
         {

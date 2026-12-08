@@ -1,14 +1,13 @@
 
 using UnityEngine;
 
-
-
 public enum ItemType
 {
     Consumable,
     Material,
     Equipment,
-    Special
+    Special,
+    Relic
 }
 
 public enum ItemRarity
@@ -22,13 +21,14 @@ public enum ItemRarity
 
 [CreateAssetMenu(
     fileName = "NewItem",
-    menuName = "Crown of Ashes/Item Data"
+    menuName = "The Last Rebellion, Crown of Lies/ Item Data"
 )]
 public class ItemData : ScriptableObject
 {
     [Header("Basic Information")]
     public string itemID;
     public string itemName;
+
     [TextArea(3, 5)]
     public string description;
 
@@ -44,6 +44,9 @@ public class ItemData : ScriptableObject
 
     [Header("Equipment Link")]
     public EquipmentData equipmentData;
+
+    [Header("Relic Link")]
+    public RelicData relicData;
 
     [Header("Shop Settings")]
     public int buyPrice = 0;

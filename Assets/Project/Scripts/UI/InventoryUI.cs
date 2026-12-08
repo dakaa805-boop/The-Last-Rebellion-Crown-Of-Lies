@@ -14,6 +14,7 @@ public class InventoryUI : MonoBehaviour
     private InventorySlotUI[] slotUI;
     private InventorySlotUI selectedSlot;
     public event System.Action<ItemData> OnEquipmentSelected;
+    public event Action<ItemData> OnRelicSelected;
 
     private void OnEnable()
     {
@@ -70,6 +71,7 @@ public class InventoryUI : MonoBehaviour
             slotUI[i].SetTooltip(tooltipUI);
             slotUI[i].OnSlotSelected += SelectSlot;
             slotUI[i].OnEquipmentSelected += HandleEquipmentSelected;
+            slotUI[i].OnRelicSelected += HandleRelicSelected;
             slotUI[i].ClearSlot();
         }
 
@@ -81,6 +83,15 @@ public class InventoryUI : MonoBehaviour
         OnEquipmentSelected?.Invoke(item);
 
         Debug.Log("Inventory selected equipment: " + item.itemName);
+    }
+
+    private void HandleRelicSelected(ItemData item)
+    {
+        OnRelicSelected?.Invoke(item);
+
+        Debug.Log(
+            "Inventory selected relic: " + item.itemName
+        );
     }
 
     public void RefreshInventory()

@@ -21,6 +21,7 @@ public class InventorySlotUI : MonoBehaviour,
     private ItemUsageSystem itemUsage;
     private int currentQuantity;
     public event Action<ItemData> OnEquipmentSelected;
+    public event Action<ItemData> OnRelicSelected;
     public event Action<InventorySlotUI> OnSlotSelected;
 
     [Header("Tooltip")]
@@ -71,8 +72,8 @@ public class InventorySlotUI : MonoBehaviour,
         }
     }
 
-    
-    
+
+
     private void OnSlotClicked()
     {
         if (currentItem == null)
@@ -82,14 +83,26 @@ public class InventorySlotUI : MonoBehaviour,
 
         if (currentItem.itemType == ItemType.Equipment)
         {
-            Debug.Log("Equipment selected: " + currentItem.itemName);
             OnEquipmentSelected?.Invoke(currentItem);
+            return;
+        }
+
+        if (currentItem.itemType == ItemType.Relic)
+        {
+            if (currentItem.relicData == null)
+            {
+                Debug.LogWarning(
+                    "Relic item has no RelicData assigned!"
+                );
+                return;
+            }
+
+            OnRelicSelected?.Invoke(currentItem);
             return;
         }
 
         UseCurrentItem();
     }
-
 
 
     private void UseCurrentItem()

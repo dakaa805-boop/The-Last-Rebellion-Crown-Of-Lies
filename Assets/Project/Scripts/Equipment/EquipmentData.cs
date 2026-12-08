@@ -12,7 +12,7 @@ public enum EquipmentType
 
 [CreateAssetMenu(
     fileName = "NewEquipment",
-    menuName = "Crown of Ashes/Equipment Data"
+    menuName = "The Last Rebellion, Crown of Lies/ Equipment Data"
 )]
 public class EquipmentData : ScriptableObject
 {
