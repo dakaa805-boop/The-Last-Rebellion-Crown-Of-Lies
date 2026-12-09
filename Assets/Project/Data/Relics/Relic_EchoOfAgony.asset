@@ -16,9 +16,9 @@ MonoBehaviour:
   relicName: Echo Of Agony
   description: Forged from dark iron that remembers every blow struck against it, returning a fraction of the attacker's malice in kind.
   icon: {fileID: 0}
-  bonusHealth: 0
+  bonusHealth: 10
   bonusAttackDamage: 0
   bonusMagicDamage: 0
-  bonusDefense: 0
+  bonusDefense: 4
   bonusMovementSpeed: 0
   passiveEffectDescription: Reflects a portion of incoming damage back to the attacker.
