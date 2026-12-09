@@ -17,12 +17,19 @@ public class CharacterStats : MonoBehaviour
     private int bonusDefense;
     private float bonusMovementSpeed;
 
-    [Header("Relic Bonuses")]
+    [Header("Passive Relic Bonuses")]
     private int relicBonusHealth;
     private int relicBonusAttack;
     private int relicBonusMagic;
     private int relicBonusDefense;
     private float relicBonusMovementSpeed;
+
+    [Header("Active Relic Bonuses")]
+    private int activeBonusHealth;
+    private int activeBonusAttack;
+    private int activeBonusMagic;
+    private int activeBonusDefense;
+    private float activeBonusMovementSpeed;
 
     public int MaxHealth { get; private set; }
     public int AttackDamage { get; private set; }
@@ -37,11 +44,8 @@ public class CharacterStats : MonoBehaviour
     }
 
     public void SetEquipmentBonuses(
-        int health,
-        int attack,
-        int magic,
-        int defense,
-        float movementSpeed)
+        int health, int attack, int magic,
+        int defense, float movementSpeed)
     {
         bonusHealth = health;
         bonusAttackDamage = attack;
@@ -53,11 +57,8 @@ public class CharacterStats : MonoBehaviour
     }
 
     public void SetRelicBonuses(
-        int health,
-        int attack,
-        int magic,
-        int defense,
-        float movementSpeed)
+        int health, int attack, int magic,
+        int defense, float movementSpeed)
     {
         relicBonusHealth = health;
         relicBonusAttack = attack;
@@ -68,32 +69,40 @@ public class CharacterStats : MonoBehaviour
         RecalculateStats();
     }
 
+    public void SetActiveRelicBonuses(
+        int health, int attack, int magic,
+        int defense, float movementSpeed)
+    {
+        activeBonusHealth = health;
+        activeBonusAttack = attack;
+        activeBonusMagic = magic;
+        activeBonusDefense = defense;
+        activeBonusMovementSpeed = movementSpeed;
+
+        RecalculateStats();
+    }
+
     public void RecalculateStats()
     {
-        MaxHealth = Mathf.Max(
-            1,
-            baseMaxHealth + bonusHealth + relicBonusHealth
-        );
+        MaxHealth = Mathf.Max(1,
+            baseMaxHealth + bonusHealth +
+            relicBonusHealth + activeBonusHealth);
 
-        AttackDamage = Mathf.Max(
-            0,
-            baseAttackDamage + bonusAttackDamage + relicBonusAttack
-        );
+        AttackDamage = Mathf.Max(0,
+            baseAttackDamage + bonusAttackDamage +
+            relicBonusAttack + activeBonusAttack);
 
-        MagicDamage = Mathf.Max(
-            0,
-            baseMagicDamage + bonusMagicDamage + relicBonusMagic
-        );
+        MagicDamage = Mathf.Max(0,
+            baseMagicDamage + bonusMagicDamage +
+            relicBonusMagic + activeBonusMagic);
 
-        Defense = Mathf.Max(
-            0,
-            baseDefense + bonusDefense + relicBonusDefense
-        );
+        Defense = Mathf.Max(0,
+            baseDefense + bonusDefense +
+            relicBonusDefense + activeBonusDefense);
 
-        MovementSpeed = Mathf.Max(
-            0f,
-            baseMovementSpeed + bonusMovementSpeed + relicBonusMovementSpeed
-        );
+        MovementSpeed = Mathf.Max(0f,
+            baseMovementSpeed + bonusMovementSpeed +
+            relicBonusMovementSpeed + activeBonusMovementSpeed);
 
         Debug.Log(
             $"Character Stats Updated | " +

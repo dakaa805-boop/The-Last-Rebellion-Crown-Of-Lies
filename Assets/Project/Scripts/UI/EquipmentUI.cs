@@ -30,6 +30,22 @@ public class EquipmentUI : MonoBehaviour
     [SerializeField] private Image bootsIcon;
     [SerializeField] private Image accessoryIcon;
 
+
+    [Header("Relic System")]
+    [SerializeField] private RelicManager relicManager;
+
+    [Header("Relic Slot Buttons")]
+    [SerializeField] private Button relicSlot1Button;
+    [SerializeField] private Button relicSlot2Button;
+
+    [Header("Relic Slot Icons")]
+    [SerializeField] private Image relicSlot1Icon;
+    [SerializeField] private Image relicSlot2Icon;
+
+    private ItemData selectedRelic;
+    private int selectedRelicSlotIndex = -1;
+
+
     [Header("Equipment Details")]
     [SerializeField] private TMP_Text detailTitle;
     [SerializeField] private TMP_Text detailDescription;
@@ -49,12 +65,17 @@ public class EquipmentUI : MonoBehaviour
         if (inventoryUI != null)
         {
             inventoryUI.OnEquipmentSelected += HandleEquipmentSelected;
-            Debug.Log("EquipmentUI subscribed to InventoryUI event!");
+
+            // Relic Selection Listener
+            inventoryUI.OnRelicSelected += HandleRelicSelected;
+
+            Debug.Log("EquipmentUI subscribed to InventoryUI events!");
         }
         else
         {
             Debug.LogError("InventoryUI reference is missing!");
         }
+
         if (equipButton != null)
             equipButton.onClick.AddListener(EquipSelectedItem);
 
@@ -76,8 +97,15 @@ public class EquipmentUI : MonoBehaviour
 
         accessorySlot?.onClick.AddListener(
             () => DisplayEquipmentDetails(EquipmentType.Accessory));
+        
+        relicSlot1Button?.onClick.AddListener(
+            () => SelectRelicSlot(0));
+
+        relicSlot2Button?.onClick.AddListener(
+            () => SelectRelicSlot(1));
 
         RefreshEquipmentUI();
+        RefreshRelicUI();
         ShowDefaultDetails();
 
         if (equipmentPanel != null)
@@ -89,7 +117,10 @@ public class EquipmentUI : MonoBehaviour
     private void OnDestroy()
     {
         if (inventoryUI != null)
+        {
             inventoryUI.OnEquipmentSelected -= HandleEquipmentSelected;
+            inventoryUI.OnRelicSelected -= HandleRelicSelected;
+        }
     }
 
     private void Update()
@@ -114,6 +145,7 @@ public class EquipmentUI : MonoBehaviour
 
         equipmentPanel.SetActive(true);
         RefreshEquipmentUI();
+        RefreshRelicUI();
     }
 
     public void CloseEquipmentUI()
@@ -133,6 +165,8 @@ public class EquipmentUI : MonoBehaviour
             return;
         }
 
+        selectedRelic = null;
+        selectedRelicSlotIndex = -1;
         selectedItem = item;
 
         EquipmentData equipment = item.equipmentData;
@@ -150,6 +184,7 @@ public class EquipmentUI : MonoBehaviour
         selectedEquipmentType = item.equipmentData.equipmentType;
         UpdateActionButtons(true, false);
     }
+
     public void RefreshEquipmentUI()
     {
         UpdateSlot(EquipmentType.Weapon, weaponIcon);
@@ -157,6 +192,37 @@ public class EquipmentUI : MonoBehaviour
         UpdateSlot(EquipmentType.Armor, armorIcon);
         UpdateSlot(EquipmentType.Boots, bootsIcon);
         UpdateSlot(EquipmentType.Accessory, accessoryIcon);
+    }
+
+    private void RefreshRelicUI()
+    {
+        if (relicManager == null)
+        {
+            Debug.LogWarning("RelicManager reference is missing!");
+            return;
+        }
+
+        UpdateRelicSlot(0, relicSlot1Icon);
+        UpdateRelicSlot(1, relicSlot2Icon);
+    }
+
+    private void UpdateRelicSlot(int slotIndex, Image icon)
+    {
+        if (icon == null || relicManager == null)
+            return;
+
+        ItemData relic = relicManager.GetEquippedRelic(slotIndex);
+
+        if (relic != null && relic.icon != null)
+        {
+            icon.sprite = relic.icon;
+            icon.enabled = true;
+        }
+        else
+        {
+            icon.sprite = null;
+            icon.enabled = false;
+        }
     }
 
     private void UpdateSlot(EquipmentType type, Image icon)
@@ -178,11 +244,19 @@ public class EquipmentUI : MonoBehaviour
         }
     }
 
+    
     private void DisplayEquipmentDetails(EquipmentType type)
     {
         if (equipmentManager == null) return;
 
+        // Reset pilihan sebelumnya.
+        selectedItem = null;
+        selectedRelic = null;
+        selectedRelicSlotIndex = -1;
+
         EquipmentData item = equipmentManager.GetEquippedItem(type);
+
+        selectedEquipmentType = type;
 
         if (item == null)
         {
@@ -195,6 +269,7 @@ public class EquipmentUI : MonoBehaviour
             if (detailStats != null)
                 detailStats.text = "";
 
+            UpdateActionButtons(false, false);
             return;
         }
 
@@ -214,14 +289,9 @@ public class EquipmentUI : MonoBehaviour
                 "\nMovement Speed: +" + item.bonusMovementSpeed;
         }
 
-        selectedEquipmentType = type;
-
-
-        UpdateActionButtons(
-            selectedItem != null,
-            selectedItem == null && item != null
-        );
+        UpdateActionButtons(false, true);
     }
+
 
     private void ShowDefaultDetails()
     {
@@ -238,6 +308,43 @@ public class EquipmentUI : MonoBehaviour
 
     private void EquipSelectedItem()
     {
+        // Handle Relic equipment first.
+    if (selectedRelic != null)
+    {
+        if (relicManager == null || inventorySystem == null)
+            return;
+
+        if (selectedRelicSlotIndex < 0)
+        {
+            Debug.LogWarning(
+                "Pilih Relic Slot terlebih dahulu!"
+            );
+            return;
+        }
+
+        bool relicSuccess = relicManager.EquipFromInventory(
+            selectedRelic,
+            selectedRelicSlotIndex,
+            inventorySystem
+        );
+
+        if (relicSuccess)
+        {
+            Debug.Log("RELIC EQUIPPED SUCCESSFULLY!");
+
+            selectedRelic = null;
+            selectedRelicSlotIndex = -1;
+
+            RefreshRelicUI();
+            RefreshEquipmentUI();
+            inventoryUI?.RefreshInventory();
+
+            ShowDefaultDetails();
+            UpdateActionButtons(false, false);
+        }
+
+        return;
+    }
         Debug.Log("EQUIP BUTTON CLICKED!");
 
         if (selectedItem == null)
@@ -285,8 +392,38 @@ public class EquipmentUI : MonoBehaviour
         }
     }
 
+    
     private void UnequipSelectedItem()
     {
+        // Prioritaskan Unequip Relic.
+        if (selectedRelicSlotIndex >= 0)
+        {
+            if (relicManager == null || inventorySystem == null)
+                return;
+
+            bool relicSuccess = relicManager.UnequipToInventory(
+                selectedRelicSlotIndex,
+                inventorySystem
+            );
+
+            if (relicSuccess)
+            {
+                Debug.Log("RELIC UNEQUIPPED SUCCESSFULLY!");
+
+                selectedRelicSlotIndex = -1;
+                selectedRelic = null;
+
+                RefreshRelicUI();
+                inventoryUI?.RefreshInventory();
+
+                ShowDefaultDetails();
+                UpdateActionButtons(false, false);
+            }
+
+            return;
+        }
+
+        // Unequip Equipment biasa.
         if (equipmentManager == null || inventorySystem == null)
             return;
 
@@ -298,14 +435,13 @@ public class EquipmentUI : MonoBehaviour
         if (success)
         {
             RefreshEquipmentUI();
-
-            if (inventoryUI != null)
-                inventoryUI.RefreshInventory();
+            inventoryUI?.RefreshInventory();
 
             ShowDefaultDetails();
             UpdateActionButtons(false, false);
         }
     }
+
 
     private void UpdateActionButtons(bool showEquip, bool showUnequip)
     {
@@ -315,4 +451,100 @@ public class EquipmentUI : MonoBehaviour
         if (unequipButton != null)
             unequipButton.gameObject.SetActive(showUnequip);
     }
+    
+    private void HandleRelicSelected(ItemData item)
+    {
+        if (item == null || item.relicData == null)
+        {
+            Debug.LogWarning("Invalid Relic selected!");
+            return;
+        }
+
+        selectedItem = null;
+        selectedRelic = item;
+        selectedRelicSlotIndex = -1;
+
+        RelicData relic = item.relicData;
+
+        detailTitle.text = relic.relicName;
+        detailDescription.text = relic.description;
+
+        detailStats.text =
+            "HP: +" + relic.bonusHealth +
+            "\nAttack: +" + relic.bonusAttackDamage +
+            "\nMagic: +" + relic.bonusMagicDamage +
+            "\nDefense: +" + relic.bonusDefense +
+            "\nMovement Speed: +" + relic.bonusMovementSpeed +
+            "\n\nSpecial Ability:\n" +
+            relic.passiveEffectDescription;
+
+        UpdateActionButtons(false, false);
+
+        Debug.Log("Selected Relic: " + relic.relicName);
+    }
+
+    private void SelectRelicSlot(int slotIndex)
+    {
+        if (relicManager == null)
+        {
+            Debug.LogError("RelicManager reference is missing!");
+            return;
+        }
+
+        selectedItem = null;
+        selectedRelicSlotIndex = slotIndex;
+
+        ItemData equippedRelic =
+            relicManager.GetEquippedRelic(slotIndex);
+
+        if (equippedRelic != null)
+        {
+            selectedRelic = null;
+
+            RelicData relic = equippedRelic.relicData;
+
+            detailTitle.text = relic.relicName;
+            detailDescription.text = relic.description;
+
+            detailStats.text =
+                "HP: +" + relic.bonusHealth +
+                "\nAttack: +" + relic.bonusAttackDamage +
+                "\nMagic: +" + relic.bonusMagicDamage +
+                "\nDefense: +" + relic.bonusDefense +
+                "\nMovement Speed: +" + relic.bonusMovementSpeed +
+                "\n\nSpecial Ability:\n" +
+                relic.passiveEffectDescription;
+
+            UpdateActionButtons(false, true);
+        }
+        else if (selectedRelic != null)
+        {
+            RelicData relic = selectedRelic.relicData;
+
+            detailTitle.text = relic.relicName;
+            detailDescription.text = relic.description;
+
+            detailStats.text =
+                "HP: +" + relic.bonusHealth +
+                "\nAttack: +" + relic.bonusAttackDamage +
+                "\nMagic: +" + relic.bonusMagicDamage +
+                "\nDefense: +" + relic.bonusDefense +
+                "\nMovement Speed: +" + relic.bonusMovementSpeed +
+                "\n\nSpecial Ability:\n" +
+                relic.passiveEffectDescription;
+
+            UpdateActionButtons(true, false);
+        }
+        else
+        {
+            detailTitle.text = "Empty Relic Slot";
+            detailDescription.text =
+                "Select a relic from your inventory to equip it.";
+
+            detailStats.text = "";
+
+            UpdateActionButtons(false, false);
+        }
+    }
+
 }

@@ -12,13 +12,10 @@ public class RelicManager : MonoBehaviour
 
     private CharacterStats characterStats;
 
-    public ItemData GetEquippedRelic(int slotIndex)
-    {
-        if (!IsValidSlot(slotIndex))
-            return null;
+    private int activeRelicSlotIndex = -1;
 
-        return equippedRelics[slotIndex];
-    }
+    public bool IsActiveAbilityEnabled =>
+        activeRelicSlotIndex >= 0;
 
     private void Awake()
     {
@@ -40,6 +37,14 @@ public class RelicManager : MonoBehaviour
     {
         return slotIndex >= 0 &&
                slotIndex < RELIC_SLOT_COUNT;
+    }
+
+    public ItemData GetEquippedRelic(int slotIndex)
+    {
+        if (!IsValidSlot(slotIndex))
+            return null;
+
+        return equippedRelics[slotIndex];
     }
 
     public bool IsRelicEquipped(RelicData relic)
@@ -89,8 +94,7 @@ public class RelicManager : MonoBehaviour
         if (item.maxStack != 1)
         {
             Debug.LogWarning(
-                "Relic ItemData should have Max Stack set to 1!"
-            );
+                "Relic ItemData should have Max Stack set to 1!");
             return false;
         }
 
@@ -106,8 +110,7 @@ public class RelicManager : MonoBehaviour
 
         Debug.Log(
             $"Equipped Relic: {item.relicData.relicName} " +
-            $"in Slot {slotIndex + 1}"
-        );
+            $"in Slot {slotIndex + 1}");
 
         return true;
     }
@@ -124,22 +127,97 @@ public class RelicManager : MonoBehaviour
         if (item == null)
             return false;
 
-        // Return relic to inventory before removing it.
+        // Pastikan inventory menerima item terlebih dahulu.
         if (!inventory.AddItem(item, 1))
         {
-            Debug.LogWarning("Cannot unequip relic: Inventory full!");
+            Debug.LogWarning(
+                "Cannot unequip relic: Inventory full!");
             return false;
         }
+
+        // Jika Relic aktif dilepas, nonaktifkan bonusnya.
+        if (activeRelicSlotIndex == slotIndex)
+            DeactivateActiveRelic();
 
         equippedRelics[slotIndex] = null;
 
         RecalculateRelicStats();
 
         Debug.Log(
-            $"Unequipped Relic: {item.relicData.relicName}"
-        );
+            $"Unequipped Relic: {item.relicData.relicName}");
 
         return true;
+    }
+
+    public bool ToggleActiveAbility()
+    {
+        if (IsActiveAbilityEnabled)
+        {
+            DeactivateActiveRelic();
+            return true;
+        }
+
+        for (int i = 0; i < equippedRelics.Length; i++)
+        {
+            ItemData item = equippedRelics[i];
+
+            if (item == null || item.relicData == null)
+                continue;
+
+            if (!item.relicData.hasActiveAbility)
+                continue;
+
+            ActivateRelic(i);
+            return true;
+        }
+
+        Debug.LogWarning(
+            "No equipped Relic with an active ability found!");
+
+        return false;
+    }
+
+    private void ActivateRelic(int slotIndex)
+    {
+        if (!IsValidSlot(slotIndex))
+            return;
+
+        ItemData item = equippedRelics[slotIndex];
+
+        if (item == null || item.relicData == null)
+            return;
+
+        RelicData relic = item.relicData;
+
+        if (!relic.hasActiveAbility)
+            return;
+
+        activeRelicSlotIndex = slotIndex;
+
+        characterStats.SetActiveRelicBonuses(
+            relic.activeBonusHealth,
+            relic.activeBonusAttackDamage,
+            relic.activeBonusMagicDamage,
+            relic.activeBonusDefense,
+            relic.activeBonusMovementSpeed
+        );
+
+        Debug.Log(
+            $"ACTIVE RELIC ENABLED: {relic.relicName}");
+    }
+
+    public void DeactivateActiveRelic()
+    {
+        if (!IsActiveAbilityEnabled)
+            return;
+
+        activeRelicSlotIndex = -1;
+
+        characterStats.SetActiveRelicBonuses(
+            0, 0, 0, 0, 0f
+        );
+
+        Debug.Log("ACTIVE RELIC DISABLED");
     }
 
     private void RecalculateRelicStats()
@@ -176,12 +254,11 @@ public class RelicManager : MonoBehaviour
         );
 
         Debug.Log(
-            $"Relic Stats Applied | " +
+            $"Relic Passive Stats | " +
             $"HP: +{health} | " +
             $"Attack: +{attack} | " +
             $"Magic: +{magic} | " +
             $"Defense: +{defense} | " +
-            $"Speed: +{movementSpeed}"
-        );
+            $"Speed: +{movementSpeed}");
     }
 }

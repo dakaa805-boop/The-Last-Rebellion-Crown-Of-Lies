@@ -17,14 +17,23 @@ public class RelicData : ScriptableObject
     [Header("Visual")]
     public Sprite icon;
 
-    [Header("Stat Bonuses")]
+    [Header("Passive Stat Bonuses")]
     public int bonusHealth;
     public int bonusAttackDamage;
     public int bonusMagicDamage;
     public int bonusDefense;
     public float bonusMovementSpeed;
 
-    [Header("Special Ability")]
+    [Header("Active Ability")]
+    public bool hasActiveAbility;
+
     [TextArea(3, 5)]
     public string passiveEffectDescription;
+
+    [Header("Active Stat Bonuses")]
+    public int activeBonusHealth;
+    public int activeBonusAttackDamage;
+    public int activeBonusMagicDamage;
+    public int activeBonusDefense;
+    public float activeBonusMovementSpeed;
 }
