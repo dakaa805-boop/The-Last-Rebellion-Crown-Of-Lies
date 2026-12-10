@@ -10,6 +10,7 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private Transform slotContainer;
     [SerializeField] private InventorySlotUI slotPrefab;
     [SerializeField] private ItemTooltipUI tooltipUI;
+    [SerializeField] private RelicTooltipUI relicTooltipUI;
 
     private InventorySlotUI[] slotUI;
     private InventorySlotUI selectedSlot;
@@ -69,6 +70,7 @@ public class InventoryUI : MonoBehaviour
             );
 
             slotUI[i].SetTooltip(tooltipUI);
+            slotUI[i].SetRelicTooltip(relicTooltipUI);
             slotUI[i].OnSlotSelected += SelectSlot;
             slotUI[i].OnEquipmentSelected += HandleEquipmentSelected;
             slotUI[i].OnRelicSelected += HandleRelicSelected;

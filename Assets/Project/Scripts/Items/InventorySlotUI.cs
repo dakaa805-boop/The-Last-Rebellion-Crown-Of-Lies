@@ -25,11 +25,18 @@ public class InventorySlotUI : MonoBehaviour,
     public event Action<InventorySlotUI> OnSlotSelected;
 
     [Header("Tooltip")]
+    [SerializeField] private RelicTooltipUI relicTooltipUI;
+    public void SetRelicTooltip(RelicTooltipUI tooltip)
+    {
+        relicTooltipUI = tooltip;
+    }
     [SerializeField] private ItemTooltipUI tooltipUI;
     public void SetTooltip(ItemTooltipUI tooltip)
     {
         tooltipUI = tooltip;
     }
+
+
 
     private void Awake()
     {
@@ -134,18 +141,31 @@ public class InventorySlotUI : MonoBehaviour,
             selectionHighlight.enabled = false;
         }
     }
+    
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (currentItem == null || tooltipUI == null)
+        if (currentItem == null)
             return;
 
-        tooltipUI.ShowTooltip(currentItem, currentQuantity);
+        if (currentItem.itemType == ItemType.Relic)
+        {
+            if (relicTooltipUI != null)
+                relicTooltipUI.ShowTooltip(currentItem);
+
+            return;
+        }
+
+        if (tooltipUI != null)
+            tooltipUI.ShowTooltip(currentItem, currentQuantity);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         if (tooltipUI != null)
             tooltipUI.HideTooltip();
+
+        if (relicTooltipUI != null)
+            relicTooltipUI.HideTooltip();
     }
 
     public void SetSelected(bool selected)
