@@ -21,6 +21,18 @@ public class StoryManager : MonoBehaviour
     private void Start()
     {
         InitializeStory();
+
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.OnDialogueEnded +=
+                HandleDialogueEnded;
+        }
+        else
+        {
+            Debug.LogWarning(
+                "StoryManager: DialogueManager not found!"
+            );
+        }
     }
 
     private void InitializeStory()
@@ -249,4 +261,86 @@ public class StoryManager : MonoBehaviour
 
         Debug.Log("Story Progress Saved Successfully!");
     }
+    private void OnDestroy()
+    {
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.OnDialogueEnded -=
+                HandleDialogueEnded;
+        }
+    }
+
+    private void HandleDialogueEnded(DialogueData dialogue)
+    {
+        if (dialogue == null)
+            return;
+
+        MarkDialogueCompleted(dialogue.dialogueID);
+    }
+
+    public void MarkDialogueCompleted(string dialogueID)
+    {
+        if (string.IsNullOrEmpty(dialogueID))
+        {
+            Debug.LogWarning(
+                "StoryManager: Invalid Dialogue ID!"
+            );
+            return;
+        }
+
+        if (storyProgress == null)
+        {
+            Debug.LogError(
+                "StoryManager: Story Progress is missing!"
+            );
+            return;
+        }
+
+        if (storyProgress.completedDialogueIDs == null)
+        {
+            storyProgress.completedDialogueIDs =
+                new string[0];
+        }
+
+        if (Array.Exists(
+            storyProgress.completedDialogueIDs,
+            id => id == dialogueID))
+        {
+            Debug.Log(
+                "Dialogue already completed: " + dialogueID
+            );
+            return;
+        }
+
+        List<string> completedDialogues =
+            new List<string>(
+                storyProgress.completedDialogueIDs
+            );
+
+        completedDialogues.Add(dialogueID);
+
+        storyProgress.completedDialogueIDs =
+            completedDialogues.ToArray();
+
+        SaveStoryProgress();
+
+        Debug.Log(
+            "Dialogue Progress Saved: " + dialogueID
+        );
+    }
+
+    public bool IsDialogueCompleted(string dialogueID)
+    {
+        if (storyProgress == null ||
+            storyProgress.completedDialogueIDs == null)
+        {
+            return false;
+        }
+
+        return Array.Exists(
+            storyProgress.completedDialogueIDs,
+            id => id == dialogueID
+        );
+    }
+
 }

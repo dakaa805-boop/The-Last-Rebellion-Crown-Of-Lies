@@ -5,10 +5,14 @@ public class NPCInteraction : MonoBehaviour
 {
     [Header("NPC Dialogue")]
     [SerializeField] private DialogueData dialogueData;
+    [SerializeField] private DialogueData repeatDialogueData;
+
+    [Header("Story Reference")]
+    [SerializeField] private StoryManager storyManager;
 
     [Header("Interaction Settings")]
     [SerializeField] private string playerTag = "Player";
-    [SerializeField] private KeyCode interactionKey = KeyCode.E;
+    [SerializeField] private KeyCode interactionKey = KeyCode.Return;
 
     [Header("Interaction UI")]
     [SerializeField] private GameObject interactionPrompt;
@@ -23,10 +27,21 @@ public class NPCInteraction : MonoBehaviour
         if (interactionPrompt != null)
             interactionPrompt.SetActive(false);
 
-        if (dialogueManager != null)
-            dialogueManager.OnDialogueEnded += HandleDialogueEnded;
-        else
+        if (dialogueManager == null)
+        {
             Debug.LogError("DialogueManager not found!");
+            return;
+        }
+
+        if (storyManager == null)
+        {
+            Debug.LogError("StoryManager is not assigned!");
+            return;
+        }
+
+        dialogueManager.OnDialogueEnded += HandleDialogueEnded;
+
+        Debug.Log("NPCInteraction initialized: " + gameObject.name);
     }
 
     private void OnDestroy()
@@ -37,28 +52,86 @@ public class NPCInteraction : MonoBehaviour
 
     private void Update()
     {
-        if (!playerInRange)
+        if (dialogueManager == null || storyManager == null)
             return;
 
-        if (dialogueManager == null)
-            return;
+        RefreshInteractionPrompt();
 
-        if (dialogueManager.IsDialogueActive)
+        if (!playerInRange || dialogueManager.IsDialogueActive)
             return;
 
         if (Input.GetKeyDown(interactionKey))
         {
-            if (dialogueData == null)
-            {
-                Debug.LogError("NPC Dialogue Data is missing!");
-                return;
-            }
-
-            if (interactionPrompt != null)
-                interactionPrompt.SetActive(false);
-
-            dialogueManager.StartDialogue(dialogueData);
+            StartNPCDialogue();
         }
+    }
+
+    private void StartNPCDialogue()
+    {
+        bool firstDialogueCompleted =
+            storyManager.IsDialogueCompleted(dialogueData.dialogueID);
+
+        bool followUpCompleted =
+            repeatDialogueData != null &&
+            storyManager.IsDialogueCompleted(repeatDialogueData.dialogueID);
+
+        // Semua dialog sudah selesai.
+        if (firstDialogueCompleted && followUpCompleted)
+        {
+            Debug.Log("Liem: All dialogues completed. NPC is idle.");
+            return;
+        }
+
+        DialogueData selectedDialogue;
+
+        // Pertemuan pertama.
+        if (!firstDialogueCompleted)
+        {
+            selectedDialogue = dialogueData;
+        }
+        // Dialog lanjutan.
+        else
+        {
+            selectedDialogue = repeatDialogueData;
+        }
+
+        if (selectedDialogue == null)
+        {
+            Debug.LogError("Selected Dialogue Data is missing!");
+            return;
+        }
+
+        if (interactionPrompt != null)
+            interactionPrompt.SetActive(false);
+
+        dialogueManager.StartDialogue(selectedDialogue);
+    }
+
+    private void RefreshInteractionPrompt()
+    {
+        if (interactionPrompt == null)
+            return;
+
+        bool canShowPrompt =
+            playerInRange &&
+            !dialogueManager.IsDialogueActive &&
+            !AreAllDialoguesCompleted();
+
+        interactionPrompt.SetActive(canShowPrompt);
+    }
+
+    private bool AreAllDialoguesCompleted()
+    {
+        if (dialogueData == null || repeatDialogueData == null)
+            return false;
+
+        bool firstCompleted =
+            storyManager.IsDialogueCompleted(dialogueData.dialogueID);
+
+        bool followUpCompleted =
+            storyManager.IsDialogueCompleted(repeatDialogueData.dialogueID);
+
+        return firstCompleted && followUpCompleted;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -68,14 +141,8 @@ public class NPCInteraction : MonoBehaviour
 
         playerInRange = true;
 
-        if (interactionPrompt != null &&
-            !dialogueManager.IsDialogueActive)
-        {
-            interactionPrompt.SetActive(true);
-        }
-
         Debug.Log("Player is near NPC: " + gameObject.name);
-        Debug.Log("Press E to interact.");
+        Debug.Log("Press ENTER to interact.");
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -93,7 +160,8 @@ public class NPCInteraction : MonoBehaviour
 
     private void HandleDialogueEnded(DialogueData dialogue)
     {
-        if (playerInRange && interactionPrompt != null)
-            interactionPrompt.SetActive(true);
+        Debug.Log("NPC dialogue ended: " + dialogue.dialogueID);
+
+        RefreshInteractionPrompt();
     }
 }

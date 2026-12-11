@@ -29,6 +29,7 @@ public class SaveManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         LoadGame();
+        Debug.Log("Save Location: " + SavePath);
     }
 
     public void SaveGame()
