@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe8d3e362bd9949498eb34969d07dcc3, type: 3}
+  m_Name: TLBCL_MainStory
+  m_EditorClassIdentifier: Assembly-CSharp::StoryData
+  storyID: TLBCL_Main
+  storyName: The Last Rebellion, Crown of Lies
+  chapters:
+  - {fileID: 11400000, guid: 4a342b520f8ff1047974f1af00b926c7, type: 2}
+  - {fileID: 11400000, guid: 6ca42ca4d5318154ebab2cee32780f47, type: 2}

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53abbd975e41de947aa65b63c40c39fc, type: 3}
+  m_Name: Chapter_01_Forsaken_Woods
+  m_EditorClassIdentifier: Assembly-CSharp::StoryChapter
+  chapterID: CHAPTER_01
+  chapterName: Forsaken Woods
+  description: 'The last child of the king is abandoned in the
+
+    Forsaken Woods after his brothers fake his death.
+
+    He survives and is eventually rescued.'
+  chapterNumber: 1
+  isUnlocked: 1
+  isCompleted: 0
