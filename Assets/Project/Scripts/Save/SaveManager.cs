@@ -29,6 +29,7 @@ public class SaveManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         LoadGame();
+
         Debug.Log("Save Location: " + SavePath);
     }
 
@@ -37,11 +38,17 @@ public class SaveManager : MonoBehaviour
         if (saveData == null)
             saveData = new SaveData();
 
+        if (saveData.storyProgress == null)
+            saveData.storyProgress = new StoryProgress();
+
         if (saveData.storyProgress.completedDialogueIDs == null)
         {
             saveData.storyProgress.completedDialogueIDs =
                 new string[0];
         }
+
+        if (saveData.questProgress == null)
+            saveData.questProgress = new QuestSaveData();
 
         try
         {
@@ -58,6 +65,18 @@ public class SaveManager : MonoBehaviour
         {
             Debug.LogError("Save Failed: " + exception.Message);
         }
+    }
+
+    public void SetGold(int amount, bool saveImmediately = true)
+    {
+        if (saveData == null)
+            saveData = new SaveData();
+
+        saveData.gold = Mathf.Max(0, amount);
+        saveData.hasGoldData = true;
+
+        if (saveImmediately)
+            SaveGame();
     }
 
     public void LoadGame()
@@ -81,6 +100,17 @@ public class SaveManager : MonoBehaviour
 
             if (saveData.storyProgress == null)
                 saveData.storyProgress = new StoryProgress();
+
+            if (saveData.questProgress == null)
+                saveData.questProgress = new QuestSaveData();
+
+            if (saveData.questProgress.activeQuests == null)
+                saveData.questProgress.activeQuests =
+                    new System.Collections.Generic.List<QuestSaveEntry>();
+
+            if (saveData.questProgress.completedQuestIDs == null)
+                saveData.questProgress.completedQuestIDs =
+                    new System.Collections.Generic.List<string>();
 
             Debug.Log("Game Loaded Successfully!");
         }

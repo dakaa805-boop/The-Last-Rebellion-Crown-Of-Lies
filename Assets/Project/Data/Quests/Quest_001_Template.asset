@@ -16,5 +16,20 @@ MonoBehaviour:
   questTitle: A New Beginning
   questDescription: A new journey begins.
   isMainQuest: 1
-  objectives: []
+  objectives:
+  - objectiveID: OBJ_001
+    description: Talk to Liem
+    objectiveType: 0
+    targetID: NPC_LIEM
+    requiredAmount: 1
+  - objectiveID: OBJ_002
+    description: Defeat 3 Goblins
+    objectiveType: 1
+    targetID: ENEMY_GOBLIN
+    requiredAmount: 3
+  - objectiveID: OBJ_003
+    description: Reach the Forest
+    objectiveType: 3
+    targetID: LOCATION_FOREST
+    requiredAmount: 1
   rewardGold: 100

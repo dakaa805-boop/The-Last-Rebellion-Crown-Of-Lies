@@ -12,8 +12,16 @@ public class SaveData
     [Header("Story Progress")]
     public StoryProgress storyProgress;
 
+    [Header("Quest Progress")]
+    public QuestSaveData questProgress;
+
+    [Header("Player Currency")]
+    public int gold;
+    public bool hasGoldData;
+
     public SaveData()
     {
         storyProgress = new StoryProgress();
+        questProgress = new QuestSaveData();
     }
 }

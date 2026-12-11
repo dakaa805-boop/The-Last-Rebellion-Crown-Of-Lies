@@ -12,24 +12,49 @@ public class PlayerCurrency : MonoBehaviour
 
     private int currentGold;
 
-    private void Awake()
+    public int CurrentGold => currentGold;
+
+    private void Start()
     {
-        currentGold = startingGold;
+        if (SaveManager.Instance != null &&
+            SaveManager.Instance.Data != null &&
+            SaveManager.Instance.Data.hasGoldData)
+        {
+            currentGold = SaveManager.Instance.Data.gold;
+        }
+        else
+        {
+            currentGold = startingGold;
+        }
+
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.SetGold(currentGold, false);
+
         UpdateGoldUI();
+
+        Debug.Log("Player Gold Initialized: " + currentGold);
     }
 
-    public void AddGold(int amount)
+    public void AddGold(int amount, bool saveImmediately = true)
     {
-        if (amount <= 0) return;
+        if (amount <= 0)
+            return;
 
         currentGold += amount;
 
         UpdateGoldUI();
 
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.SetGold(
+                currentGold,
+                saveImmediately
+            );
+        }
+
         Debug.Log("Gold received: +" + amount);
         Debug.Log("Current Gold: " + currentGold);
     }
-
 
     public bool SpendGold(int amount)
     {
@@ -46,12 +71,14 @@ public class PlayerCurrency : MonoBehaviour
 
         UpdateGoldUI();
 
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.SetGold(currentGold);
+
         Debug.Log("Gold spent: -" + amount);
         Debug.Log("Current Gold: " + currentGold);
 
         return true;
     }
-
 
     public int GetGold()
     {

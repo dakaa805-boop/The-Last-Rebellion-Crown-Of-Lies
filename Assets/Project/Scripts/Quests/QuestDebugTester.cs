@@ -7,13 +7,13 @@ public class QuestDebugTester : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F7))
+        if (Input.GetKeyDown(KeyCode.U))
         {
             if (QuestManager.Instance != null)
                 QuestManager.Instance.AcceptQuest(testQuest);
         }
 
-        if (Input.GetKeyDown(KeyCode.F8))
+        if (Input.GetKeyDown(KeyCode.Y))
         {
             if (QuestManager.Instance != null && testQuest != null)
             {
