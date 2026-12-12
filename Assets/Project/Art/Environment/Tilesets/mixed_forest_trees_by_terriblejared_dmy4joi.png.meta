@@ -1,0 +1,2805 @@
+fileFormatVersion: 2
+guid: 30de718c4cbb88143ae61ac08c7a05e4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5651762450747826636
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_0
+  - first:
+      213: 5052761586102714136
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_1
+  - first:
+      213: 3082685954288464929
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_2
+  - first:
+      213: 5455832436759825949
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_3
+  - first:
+      213: -4266666064612715892
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_4
+  - first:
+      213: 7320571000921408644
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_5
+  - first:
+      213: -6877837833557506263
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_6
+  - first:
+      213: -1744199661724765791
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_7
+  - first:
+      213: 3427450860570481032
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_8
+  - first:
+      213: 820204788660853749
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_9
+  - first:
+      213: 6437793922302022544
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_10
+  - first:
+      213: 3830001062550143752
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_11
+  - first:
+      213: -3010003264615130590
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_12
+  - first:
+      213: 6252588631260247305
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_13
+  - first:
+      213: 1142388383749912948
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_14
+  - first:
+      213: -3143377711778723237
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_15
+  - first:
+      213: 8454223936026422286
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_16
+  - first:
+      213: -5410007447638888131
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_17
+  - first:
+      213: -5576083922489947622
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_18
+  - first:
+      213: 6794894730111099043
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_19
+  - first:
+      213: 5048548753582397539
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_20
+  - first:
+      213: -3990440110252455531
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_21
+  - first:
+      213: -316891003411451113
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_22
+  - first:
+      213: 5501154100817331485
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_23
+  - first:
+      213: -7715978246607741252
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_24
+  - first:
+      213: -3136968055020735479
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_25
+  - first:
+      213: -2847633277713124931
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_26
+  - first:
+      213: -163844506924339285
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_27
+  - first:
+      213: 6736791859590133072
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_28
+  - first:
+      213: -3296526389779065271
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_29
+  - first:
+      213: 7081826068803545475
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_30
+  - first:
+      213: -647684251667557537
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_31
+  - first:
+      213: -7317264628108178167
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_32
+  - first:
+      213: 2243498464674036605
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_33
+  - first:
+      213: -3292944574273605208
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_34
+  - first:
+      213: 8502487643183457065
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_35
+  - first:
+      213: 8061784659980638443
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_36
+  - first:
+      213: -8395083745244682794
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_37
+  - first:
+      213: -7310901310304445864
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_38
+  - first:
+      213: -3405062853697016068
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_39
+  - first:
+      213: 399960724131830475
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_40
+  - first:
+      213: 5019997165754905782
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_41
+  - first:
+      213: -6845046799631095048
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_42
+  - first:
+      213: 5227151483062683079
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_43
+  - first:
+      213: 3554430613277894632
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_44
+  - first:
+      213: 1600567388791737398
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_45
+  - first:
+      213: -4162676529375974693
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_46
+  - first:
+      213: 4112818057936772802
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_47
+  - first:
+      213: -1160201590196829786
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_48
+  - first:
+      213: 7859584757594424571
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_49
+  - first:
+      213: 265231357473462443
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_50
+  - first:
+      213: -2362590993200535803
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_51
+  - first:
+      213: -4600462366863349051
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_52
+  - first:
+      213: 2442571943890692681
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_53
+  - first:
+      213: -6805291454056813293
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_54
+  - first:
+      213: -8725972245071686934
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_55
+  - first:
+      213: -1841349407933465355
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_56
+  - first:
+      213: -565837514804644120
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_57
+  - first:
+      213: 7458168533634632550
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_58
+  - first:
+      213: 8651763708598134364
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_59
+  - first:
+      213: -5167843818452222826
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_60
+  - first:
+      213: -7945561631477162306
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_61
+  - first:
+      213: -5867863139391542451
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_62
+  - first:
+      213: -8039742739645748789
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_63
+  - first:
+      213: 726032670204689764
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_64
+  - first:
+      213: 2313495089395467523
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_65
+  - first:
+      213: -3130276376073931605
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_66
+  - first:
+      213: -1159279047477650821
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_67
+  - first:
+      213: 5623943048814296452
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_68
+  - first:
+      213: -6107155864601512080
+    second: mixed_forest_trees_by_terriblejared_dmy4joi_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 450
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc127bf21081f6e40800000000000000
+      internalID: 5651762450747826636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_1
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 467
+        width: 28
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f346254e30f1640800000000000000
+      internalID: 5052761586102714136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_2
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 353
+        width: 46
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 124337bea86e7ca20800000000000000
+      internalID: 3082685954288464929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_3
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 399
+        width: 24
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e8f1be1b207bb40800000000000000
+      internalID: 5455832436759825949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_4
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 399
+        width: 24
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c829b8be1d1c9c4c0800000000000000
+      internalID: -4266666064612715892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_5
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 354
+        width: 50
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48442fe0a84e79560800000000000000
+      internalID: 7320571000921408644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 272
+        width: 61
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92700144ee20d80a0800000000000000
+      internalID: -6877837833557506263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_7
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 191
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a1f98916ab5bc7e0800000000000000
+      internalID: -1744199661724765791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_8
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 191
+        width: 46
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8811965f560c09f20800000000000000
+      internalID: 3427450860570481032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_9
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 255
+        width: 61
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb543fd8e3f16b00800000000000000
+      internalID: 820204788660853749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_10
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 191
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0931bf3a673a75950800000000000000
+      internalID: 6437793922302022544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_11
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 258
+        width: 49
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8038ba69ca5e62530800000000000000
+      internalID: 3830001062550143752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_12
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 147
+        width: 32
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a59df7af15a36d0800000000000000
+      internalID: -3010003264615130590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_13
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 159
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 905b9e48b38a5c650800000000000000
+      internalID: 6252588631260247305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_14
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 159
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47932f0be249adf00800000000000000
+      internalID: 1142388383749912948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_15
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 143
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5a8c8e10aa7064d0800000000000000
+      internalID: -3143377711778723237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_16
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 143
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ca57e90ef635570800000000000000
+      internalID: 8454223936026422286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_17
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 144
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31344bc3eacbe4b0800000000000000
+      internalID: -5410007447638888131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_18
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 143
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a48324735cd92b0800000000000000
+      internalID: -5576083922489947622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_19
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 127
+        width: 27
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0227291c05c4e50800000000000000
+      internalID: 6794894730111099043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 79
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3681580d75c001640800000000000000
+      internalID: 5048548753582397539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_21
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 127
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5998eeaacdb1f98c0800000000000000
+      internalID: -3990440110252455531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_22
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 127
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 713b425bf4d2a9bf0800000000000000
+      internalID: -316891003411451113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_23
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 143
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1586e12286085c40800000000000000
+      internalID: 5501154100817331485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_24
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 127
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbedd4c6aa65be490800000000000000
+      internalID: -7715978246607741252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_25
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 95
+        width: 30
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904bdb0ac204774d0800000000000000
+      internalID: -3136968055020735479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_26
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 97
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1f35f0f9c2b78d0800000000000000
+      internalID: -2847633277713124931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_27
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 112
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf206ef948e9bdf0800000000000000
+      internalID: -163844506924339285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_28
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 111
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 055fc94d084ed7d50800000000000000
+      internalID: 6736791859590133072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_29
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 113
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9469488d6b26042d0800000000000000
+      internalID: -3296526389779065271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_30
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 111
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389e228d943b74260800000000000000
+      internalID: 7081826068803545475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_31
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 111
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f539dbcca96f207f0800000000000000
+      internalID: -647684251667557537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_32
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 111
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90dc41ad69ad37a90800000000000000
+      internalID: -7317264628108178167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_33
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 111
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bb70197f1822f10800000000000000
+      internalID: 2243498464674036605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_34
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 111
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a13f514b5c1d42d0800000000000000
+      internalID: -3292944574273605208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_35
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 47
+        width: 28
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 923291f9677eef570800000000000000
+      internalID: 8502487643183457065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_36
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 95
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be8d6d16f6631ef60800000000000000
+      internalID: 8061784659980638443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_37
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 95
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5e80110dbae7b80800000000000000
+      internalID: -8395083745244682794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_38
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 84
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a9d5b3ef57a8a90800000000000000
+      internalID: -7310901310304445864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_39
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 82
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfee2871069ceb0d0800000000000000
+      internalID: -3405062853697016068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_40
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 63
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca5cf5d822fc8500800000000000000
+      internalID: 399960724131830475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_41
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 31
+        width: 18
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4f94e33dc9aa540800000000000000
+      internalID: 5019997165754905782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_42
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 47
+        width: 15
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fa601dc3328101a0800000000000000
+      internalID: -6845046799631095048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_43
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 31
+        width: 56
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c58b1744929a8840800000000000000
+      internalID: 5227151483062683079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_44
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 47
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7e3338fcfd35130800000000000000
+      internalID: 3554430613277894632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_45
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 47
+        width: 30
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c81085f8b563610800000000000000
+      internalID: 1600567388791737398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_46
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 70
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bda60b750c33b36c0800000000000000
+      internalID: -4162676529375974693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_47
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 64
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce1229ab3aa31930800000000000000
+      internalID: 4112818057936772802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_48
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 63
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1897cfcc226efe0800000000000000
+      internalID: -1160201590196829786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_49
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf48d76f1bad21d60800000000000000
+      internalID: 7859584757594424571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_50
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 65
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8108da38a4ea300800000000000000
+      internalID: 265231357473462443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_51
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 31
+        width: 26
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507aebc5204663fd0800000000000000
+      internalID: -2362590993200535803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_52
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 47
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5caae840adfd720c0800000000000000
+      internalID: -4600462366863349051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_53
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 31
+        width: 14
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94aa0fddd32c5e120800000000000000
+      internalID: 2442571943890692681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_54
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 31
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d21ff7a7fbe81a0800000000000000
+      internalID: -6805291454056813293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_55
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 31
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae2959ca97e17e680800000000000000
+      internalID: -8725972245071686934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_56
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 31
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fcffb828763276e0800000000000000
+      internalID: -1841349407933465355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_57
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 0
+        width: 24
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6ba7937cdb528f0800000000000000
+      internalID: -565837514804644120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_58
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 193
+        width: 57
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66bc94a24ccb08760800000000000000
+      internalID: 7458168533634632550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_59
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 191
+        width: 53
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c56ab93014d311870800000000000000
+      internalID: 8651763708598134364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_60
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 193
+        width: 57
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cf4727d612848b0800000000000000
+      internalID: -5167843818452222826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_61
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 194
+        width: 65
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe94d62bc1bbb190800000000000000
+      internalID: -7945561631477162306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_62
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 466
+        width: 33
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4b65f16099219ea0800000000000000
+      internalID: -5867863139391542451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_63
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 466
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9a3ed13981d6090800000000000000
+      internalID: -8039742739645748789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_64
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 356
+        width: 43
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46df0eaedd2631a00800000000000000
+      internalID: 726032670204689764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_65
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 469
+        width: 32
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3050701c68f2b1020800000000000000
+      internalID: 2313495089395467523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_66
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 468
+        width: 30
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4f05b88360f84d0800000000000000
+      internalID: -3130276376073931605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_67
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 467
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a9a8339d969efe0800000000000000
+      internalID: -1159279047477650821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_68
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 465
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d7a9de7624c0e40800000000000000
+      internalID: 5623943048814296452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_69
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 354
+        width: 49
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077bb7629160f3ba0800000000000000
+      internalID: -6107155864601512080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_70
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 356
+        width: 32
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a618445daf3bdb2438c92860ff6e6bf7
+      internalID: 743589504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_71
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 356
+        width: 30
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9e0724e8a92dcf4caa87596ddd4803e
+      internalID: 1181443878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_72
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 469
+        width: 31
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e25fc5ba55f1edb4a909d7cf4a3406c3
+      internalID: 325993021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_73
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 464
+        width: 16
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3571bcc8c41f2e41a32cda65aaee997
+      internalID: -1648165177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_74
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 449
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dddf017b2239cb344a93f9bb923ade88
+      internalID: 1221436694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_75
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 433
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27a2b11c3f3d5124fba1158176c012f9
+      internalID: 1697827189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_76
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 417
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 880a95a5fe4549643a8886257b10e625
+      internalID: -1317737553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_77
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 401
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 311e7ce34702d9043a193910b86b3bdf
+      internalID: 535521215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_78
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 385
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7171cecd9be03c47be987e6064bad78
+      internalID: 897755469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_79
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 369
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c68b6476141efd4ba57cb59b480bbdf
+      internalID: -483988681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_80
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 358
+        width: 34
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 287da942e79ab744b9096c67c8967217
+      internalID: 333754575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_81
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 355
+        width: 24
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59b191caf26b50549a2a52f1bebbe57a
+      internalID: 429612072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_82
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 356
+        width: 23
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0423734c44d826043aa46eeecfc4a266
+      internalID: 1107421911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_83
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 358
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bd5a11393583e34993f8228ac476f69
+      internalID: -291117828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_84
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 358
+        width: 49
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71b698fb2a23eab41bc545537700d622
+      internalID: 2144937475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_85
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 195
+        width: 48
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adadfac3148f63740be1b4bd0dcc1196
+      internalID: -1694230517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_86
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 126
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04e6a21bfaf83904d932404bf42a5156
+      internalID: -388909719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_87
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 95
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f1b4af520c1f2446ba2625cc0426cfb
+      internalID: 1182497816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_88
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 161
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 771931d55b032e64f8200b017e9c4e90
+      internalID: -895081230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_89
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 276
+        width: 60
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bde0356e320a2634aa95a9b4839b041d
+      internalID: 215686870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_90
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 273
+        width: 61
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46b3c5282414743498d408a7b8cab8fb
+      internalID: 1680936672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_91
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 275
+        width: 51
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a386926ecad9fb44b64344022b602a2
+      internalID: 249797219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_92
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 274
+        width: 57
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a225f249b01fb640a59ffb3d393dbed
+      internalID: 309234948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_93
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 277
+        width: 64
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a703ace3092d404794c25fa3d162463
+      internalID: 898226901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_94
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 163
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6f3c2d68805e2e4aa26f4a7a20e786e
+      internalID: 408160898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_95
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 158
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbac892570a3c964c8c295e7175b0e1e
+      internalID: -1484264461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_96
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 80
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 951b72feccab5e845b34d81c7307d8fd
+      internalID: -564656329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_97
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 80
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76de85f026f7ef64bafc1b17420b4b6e
+      internalID: 277945202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_98
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 81
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03aef56cdb2fdf249ad61f1160cd0dcb
+      internalID: -1220631226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_99
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 113
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64a15ea437bcca14a80caddb9a4c749a
+      internalID: -3839842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_100
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 114
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 108865297fb84e242992ececd3c1b8f8
+      internalID: -741023203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_101
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 31
+        width: 31
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f0db338b44795141ad2d8f20578b8d2
+      internalID: -341507197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_102
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 465
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27126e02f543c564ea442cbd5f068239
+      internalID: 396370118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_103
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 467
+        width: 32
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33d883b502e8b57419a139091f5e50ad
+      internalID: -671063325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_104
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 467
+        width: 32
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 771fe67af24cf544ebb5989b056a65b5
+      internalID: 1045212338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_105
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 466
+        width: 31
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f274df5f5f275be49a3451cf87e10794
+      internalID: 409680307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mixed_forest_trees_by_terriblejared_dmy4joi_106
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 468
+        width: 30
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7068fd25b380cef438299c53b1c00b73
+      internalID: -144897764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 827c539cdafc863489a919f68e7abf5c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      mixed_forest_trees_by_terriblejared_dmy4joi_0: 5651762450747826636
+      mixed_forest_trees_by_terriblejared_dmy4joi_1: 5052761586102714136
+      mixed_forest_trees_by_terriblejared_dmy4joi_10: 6437793922302022544
+      mixed_forest_trees_by_terriblejared_dmy4joi_100: -741023203
+      mixed_forest_trees_by_terriblejared_dmy4joi_101: -341507197
+      mixed_forest_trees_by_terriblejared_dmy4joi_102: 396370118
+      mixed_forest_trees_by_terriblejared_dmy4joi_103: -671063325
+      mixed_forest_trees_by_terriblejared_dmy4joi_104: 1045212338
+      mixed_forest_trees_by_terriblejared_dmy4joi_105: 409680307
+      mixed_forest_trees_by_terriblejared_dmy4joi_106: -144897764
+      mixed_forest_trees_by_terriblejared_dmy4joi_11: 3830001062550143752
+      mixed_forest_trees_by_terriblejared_dmy4joi_12: -3010003264615130590
+      mixed_forest_trees_by_terriblejared_dmy4joi_13: 6252588631260247305
+      mixed_forest_trees_by_terriblejared_dmy4joi_14: 1142388383749912948
+      mixed_forest_trees_by_terriblejared_dmy4joi_15: -3143377711778723237
+      mixed_forest_trees_by_terriblejared_dmy4joi_16: 8454223936026422286
+      mixed_forest_trees_by_terriblejared_dmy4joi_17: -5410007447638888131
+      mixed_forest_trees_by_terriblejared_dmy4joi_18: -5576083922489947622
+      mixed_forest_trees_by_terriblejared_dmy4joi_19: 6794894730111099043
+      mixed_forest_trees_by_terriblejared_dmy4joi_2: 3082685954288464929
+      mixed_forest_trees_by_terriblejared_dmy4joi_20: 5048548753582397539
+      mixed_forest_trees_by_terriblejared_dmy4joi_21: -3990440110252455531
+      mixed_forest_trees_by_terriblejared_dmy4joi_22: -316891003411451113
+      mixed_forest_trees_by_terriblejared_dmy4joi_23: 5501154100817331485
+      mixed_forest_trees_by_terriblejared_dmy4joi_24: -7715978246607741252
+      mixed_forest_trees_by_terriblejared_dmy4joi_25: -3136968055020735479
+      mixed_forest_trees_by_terriblejared_dmy4joi_26: -2847633277713124931
+      mixed_forest_trees_by_terriblejared_dmy4joi_27: -163844506924339285
+      mixed_forest_trees_by_terriblejared_dmy4joi_28: 6736791859590133072
+      mixed_forest_trees_by_terriblejared_dmy4joi_29: -3296526389779065271
+      mixed_forest_trees_by_terriblejared_dmy4joi_3: 5455832436759825949
+      mixed_forest_trees_by_terriblejared_dmy4joi_30: 7081826068803545475
+      mixed_forest_trees_by_terriblejared_dmy4joi_31: -647684251667557537
+      mixed_forest_trees_by_terriblejared_dmy4joi_32: -7317264628108178167
+      mixed_forest_trees_by_terriblejared_dmy4joi_33: 2243498464674036605
+      mixed_forest_trees_by_terriblejared_dmy4joi_34: -3292944574273605208
+      mixed_forest_trees_by_terriblejared_dmy4joi_35: 8502487643183457065
+      mixed_forest_trees_by_terriblejared_dmy4joi_36: 8061784659980638443
+      mixed_forest_trees_by_terriblejared_dmy4joi_37: -8395083745244682794
+      mixed_forest_trees_by_terriblejared_dmy4joi_38: -7310901310304445864
+      mixed_forest_trees_by_terriblejared_dmy4joi_39: -3405062853697016068
+      mixed_forest_trees_by_terriblejared_dmy4joi_4: -4266666064612715892
+      mixed_forest_trees_by_terriblejared_dmy4joi_40: 399960724131830475
+      mixed_forest_trees_by_terriblejared_dmy4joi_41: 5019997165754905782
+      mixed_forest_trees_by_terriblejared_dmy4joi_42: -6845046799631095048
+      mixed_forest_trees_by_terriblejared_dmy4joi_43: 5227151483062683079
+      mixed_forest_trees_by_terriblejared_dmy4joi_44: 3554430613277894632
+      mixed_forest_trees_by_terriblejared_dmy4joi_45: 1600567388791737398
+      mixed_forest_trees_by_terriblejared_dmy4joi_46: -4162676529375974693
+      mixed_forest_trees_by_terriblejared_dmy4joi_47: 4112818057936772802
+      mixed_forest_trees_by_terriblejared_dmy4joi_48: -1160201590196829786
+      mixed_forest_trees_by_terriblejared_dmy4joi_49: 7859584757594424571
+      mixed_forest_trees_by_terriblejared_dmy4joi_5: 7320571000921408644
+      mixed_forest_trees_by_terriblejared_dmy4joi_50: 265231357473462443
+      mixed_forest_trees_by_terriblejared_dmy4joi_51: -2362590993200535803
+      mixed_forest_trees_by_terriblejared_dmy4joi_52: -4600462366863349051
+      mixed_forest_trees_by_terriblejared_dmy4joi_53: 2442571943890692681
+      mixed_forest_trees_by_terriblejared_dmy4joi_54: -6805291454056813293
+      mixed_forest_trees_by_terriblejared_dmy4joi_55: -8725972245071686934
+      mixed_forest_trees_by_terriblejared_dmy4joi_56: -1841349407933465355
+      mixed_forest_trees_by_terriblejared_dmy4joi_57: -565837514804644120
+      mixed_forest_trees_by_terriblejared_dmy4joi_58: 7458168533634632550
+      mixed_forest_trees_by_terriblejared_dmy4joi_59: 8651763708598134364
+      mixed_forest_trees_by_terriblejared_dmy4joi_6: -6877837833557506263
+      mixed_forest_trees_by_terriblejared_dmy4joi_60: -5167843818452222826
+      mixed_forest_trees_by_terriblejared_dmy4joi_61: -7945561631477162306
+      mixed_forest_trees_by_terriblejared_dmy4joi_62: -5867863139391542451
+      mixed_forest_trees_by_terriblejared_dmy4joi_63: -8039742739645748789
+      mixed_forest_trees_by_terriblejared_dmy4joi_64: 726032670204689764
+      mixed_forest_trees_by_terriblejared_dmy4joi_65: 2313495089395467523
+      mixed_forest_trees_by_terriblejared_dmy4joi_66: -3130276376073931605
+      mixed_forest_trees_by_terriblejared_dmy4joi_67: -1159279047477650821
+      mixed_forest_trees_by_terriblejared_dmy4joi_68: 5623943048814296452
+      mixed_forest_trees_by_terriblejared_dmy4joi_69: -6107155864601512080
+      mixed_forest_trees_by_terriblejared_dmy4joi_7: -1744199661724765791
+      mixed_forest_trees_by_terriblejared_dmy4joi_70: 743589504
+      mixed_forest_trees_by_terriblejared_dmy4joi_71: 1181443878
+      mixed_forest_trees_by_terriblejared_dmy4joi_72: 325993021
+      mixed_forest_trees_by_terriblejared_dmy4joi_73: -1648165177
+      mixed_forest_trees_by_terriblejared_dmy4joi_74: 1221436694
+      mixed_forest_trees_by_terriblejared_dmy4joi_75: 1697827189
+      mixed_forest_trees_by_terriblejared_dmy4joi_76: -1317737553
+      mixed_forest_trees_by_terriblejared_dmy4joi_77: 535521215
+      mixed_forest_trees_by_terriblejared_dmy4joi_78: 897755469
+      mixed_forest_trees_by_terriblejared_dmy4joi_79: -483988681
+      mixed_forest_trees_by_terriblejared_dmy4joi_8: 3427450860570481032
+      mixed_forest_trees_by_terriblejared_dmy4joi_80: 333754575
+      mixed_forest_trees_by_terriblejared_dmy4joi_81: 429612072
+      mixed_forest_trees_by_terriblejared_dmy4joi_82: 1107421911
+      mixed_forest_trees_by_terriblejared_dmy4joi_83: -291117828
+      mixed_forest_trees_by_terriblejared_dmy4joi_84: 2144937475
+      mixed_forest_trees_by_terriblejared_dmy4joi_85: -1694230517
+      mixed_forest_trees_by_terriblejared_dmy4joi_86: -388909719
+      mixed_forest_trees_by_terriblejared_dmy4joi_87: 1182497816
+      mixed_forest_trees_by_terriblejared_dmy4joi_88: -895081230
+      mixed_forest_trees_by_terriblejared_dmy4joi_89: 215686870
+      mixed_forest_trees_by_terriblejared_dmy4joi_9: 820204788660853749
+      mixed_forest_trees_by_terriblejared_dmy4joi_90: 1680936672
+      mixed_forest_trees_by_terriblejared_dmy4joi_91: 249797219
+      mixed_forest_trees_by_terriblejared_dmy4joi_92: 309234948
+      mixed_forest_trees_by_terriblejared_dmy4joi_93: 898226901
+      mixed_forest_trees_by_terriblejared_dmy4joi_94: 408160898
+      mixed_forest_trees_by_terriblejared_dmy4joi_95: -1484264461
+      mixed_forest_trees_by_terriblejared_dmy4joi_96: -564656329
+      mixed_forest_trees_by_terriblejared_dmy4joi_97: 277945202
+      mixed_forest_trees_by_terriblejared_dmy4joi_98: -1220631226
+      mixed_forest_trees_by_terriblejared_dmy4joi_99: -3839842
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

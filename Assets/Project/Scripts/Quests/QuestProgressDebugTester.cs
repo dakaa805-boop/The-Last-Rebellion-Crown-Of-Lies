@@ -9,7 +9,7 @@ public class QuestProgressDebugTester : MonoBehaviour
             return;
 
         // 1: Accept Quest
-        if (Input.GetKeyDown(KeyCode.R))
+        if (Input.GetKeyDown(KeyCode.U))
         {
             QuestManager.Instance.AcceptQuest(
                 testQuest

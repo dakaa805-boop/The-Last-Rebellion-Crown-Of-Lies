@@ -25,6 +25,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     public void StartDialogue(DialogueData dialogue)
@@ -114,4 +115,11 @@ public class DialogueManager : MonoBehaviour
 
         OnDialogueEnded?.Invoke(endedDialogue);
     }
+    
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
 }

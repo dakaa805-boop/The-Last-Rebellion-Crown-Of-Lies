@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class StoryManager : MonoBehaviour
 {
+    public static StoryManager Instance { get; private set; }
+
     [Header("Story Configuration")]
     [SerializeField] private StoryData storyData;
 
@@ -17,6 +19,18 @@ public class StoryManager : MonoBehaviour
     public StoryChapter CurrentChapter { get; private set; }
 
     public StoryProgress Progress => storyProgress;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
 
     private void Start()
     {
@@ -261,6 +275,7 @@ public class StoryManager : MonoBehaviour
 
         Debug.Log("Story Progress Saved Successfully!");
     }
+
     private void OnDestroy()
     {
         if (DialogueManager.Instance != null)
@@ -268,6 +283,9 @@ public class StoryManager : MonoBehaviour
             DialogueManager.Instance.OnDialogueEnded -=
                 HandleDialogueEnded;
         }
+
+        if (Instance == this)
+            Instance = null;
     }
 
     private void HandleDialogueEnded(DialogueData dialogue)
@@ -342,5 +360,36 @@ public class StoryManager : MonoBehaviour
             id => id == dialogueID
         );
     }
+
+
+    [ContextMenu("Testing/Reset Liem Dialogues")]
+    public void ResetLiemDialoguesForTesting()
+    {
+        if (storyProgress == null)
+        {
+            Debug.LogError("Story Progress is missing!");
+            return;
+        }
+
+        if (storyProgress.completedDialogueIDs == null)
+        {
+            storyProgress.completedDialogueIDs = new string[0];
+        }
+
+        List<string> dialogues = new List<string>(
+            storyProgress.completedDialogueIDs
+        );
+
+        dialogues.Remove("DIALOGUE_001");
+        dialogues.Remove("DIALOGUE_002");
+        dialogues.Remove("DIALOGUE_003");
+
+        storyProgress.completedDialogueIDs = dialogues.ToArray();
+
+        SaveStoryProgress();
+
+        Debug.Log("Liem dialogue progress reset successfully!");
+    }
+
 
 }

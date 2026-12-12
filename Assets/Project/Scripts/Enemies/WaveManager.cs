@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using System;
 using System.Collections;
 using TMPro;
 
@@ -16,22 +17,53 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private TMP_Text waveText;
 
     private int currentWave = 0;
+    private bool encounterStarted;
+    private bool encounterCompleted;
 
+    public event Action OnAllWavesCompleted;
 
-    private void Start()
+    public bool EncounterStarted => encounterStarted;
+    public bool EncounterCompleted => encounterCompleted;
+
+    // Dipanggil oleh AreaEncounterManager.
+    // Tidak ada wave yang berjalan otomatis saat game dimulai.
+    public void BeginEncounter()
     {
+        if (encounterStarted)
+        {
+            Debug.LogWarning("Encounter sudah pernah dimulai!");
+            return;
+        }
+
+        if (enemySpawner == null)
+        {
+            Debug.LogError("EnemySpawner belum di-assign!");
+            return;
+        }
+
+        if (totalWaves <= 0)
+        {
+            Debug.LogWarning("Total Waves harus lebih dari 0!");
+            return;
+        }
+
+        encounterStarted = true;
+        currentWave = 0;
+
+        Debug.Log("ENCOUNTER DIMULAI!");
+
         StartCoroutine(StartWaveSequence());
     }
 
     private void SetWaveTextPosition(bool center)
     {
-        if (waveText == null) return;
+        if (waveText == null)
+            return;
 
         RectTransform rect = waveText.GetComponent<RectTransform>();
 
         if (center)
         {
-            // Posisi tengah layar
             rect.anchorMin = new Vector2(0.5f, 0.5f);
             rect.anchorMax = new Vector2(0.5f, 0.5f);
             rect.pivot = new Vector2(0.5f, 0.5f);
@@ -45,7 +77,6 @@ public class WaveManager : MonoBehaviour
         }
         else
         {
-            // Posisi kanan atas layar
             rect.anchorMin = new Vector2(1f, 1f);
             rect.anchorMax = new Vector2(1f, 1f);
             rect.pivot = new Vector2(1f, 1f);
@@ -78,14 +109,11 @@ public class WaveManager : MonoBehaviour
 
             enemySpawner.SpawnWave(meleeCount, rangedCount);
 
-
-
+            // Tunggu sampai semua musuh dalam wave mati.
             while (enemySpawner.AliveEnemyCount > 0)
             {
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(0.5f);
             }
-
-
 
             Debug.Log("WAVE " + currentWave + " SELESAI!");
 
@@ -103,6 +131,8 @@ public class WaveManager : MonoBehaviour
             }
         }
 
+        encounterCompleted = true;
+
         if (waveText != null)
         {
             SetWaveTextPosition(true);
@@ -110,7 +140,7 @@ public class WaveManager : MonoBehaviour
         }
 
         Debug.Log("SEMUA WAVE SELESAI!");
-    }
 
-    
+        OnAllWavesCompleted?.Invoke();
+    }
 }

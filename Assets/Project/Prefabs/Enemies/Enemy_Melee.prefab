@@ -173,6 +173,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 40
+  isBoss: 0
+  bossHealthBar: {fileID: 0}
+  questTargetID: ENEMY_ROYAL_ASSASSIN
 --- !u!114 &6631454543475457950
 MonoBehaviour:
   m_ObjectHideFlags: 0

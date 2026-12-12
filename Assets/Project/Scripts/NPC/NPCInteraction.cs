@@ -1,14 +1,18 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 
 public class NPCInteraction : MonoBehaviour
 {
-    [Header("NPC Dialogue")]
-    [SerializeField] private DialogueData dialogueData;
-    [SerializeField] private DialogueData repeatDialogueData;
+    [Header("NPC Dialogues")]
+    [SerializeField] private List<DialogueData> dialogues =
+        new List<DialogueData>();
 
     [Header("Story Reference")]
     [SerializeField] private StoryManager storyManager;
+
+    [Header("Quest Reference")]
+    [SerializeField] private string questTargetID = "NPC_LIEM";
 
     [Header("Interaction Settings")]
     [SerializeField] private string playerTag = "Player";
@@ -41,7 +45,10 @@ public class NPCInteraction : MonoBehaviour
 
         dialogueManager.OnDialogueEnded += HandleDialogueEnded;
 
-        Debug.Log("NPCInteraction initialized: " + gameObject.name);
+        Debug.Log(
+            "NPCInteraction initialized: " + gameObject.name +
+            " | Dialogue Count: " + dialogues.Count
+        );
     }
 
     private void OnDestroy()
@@ -61,77 +68,71 @@ public class NPCInteraction : MonoBehaviour
             return;
 
         if (Input.GetKeyDown(interactionKey))
-        {
             StartNPCDialogue();
-        }
     }
 
     private void StartNPCDialogue()
     {
-        bool firstDialogueCompleted =
-            storyManager.IsDialogueCompleted(dialogueData.dialogueID);
-
-        bool followUpCompleted =
-            repeatDialogueData != null &&
-            storyManager.IsDialogueCompleted(repeatDialogueData.dialogueID);
-
-        // Semua dialog sudah selesai.
-        if (firstDialogueCompleted && followUpCompleted)
+        if (dialogues == null || dialogues.Count == 0)
         {
-            Debug.Log("Liem: All dialogues completed. NPC is idle.");
+            Debug.LogWarning("NPC has no dialogues assigned!");
             return;
         }
 
-        DialogueData selectedDialogue;
-
-        // Pertemuan pertama.
-        if (!firstDialogueCompleted)
+        // Cari dialog pertama yang belum selesai.
+        foreach (DialogueData dialogue in dialogues)
         {
-            selectedDialogue = dialogueData;
+            if (dialogue == null)
+                continue;
+
+            if (!storyManager.IsDialogueCompleted(dialogue.dialogueID))
+            {
+                if (interactionPrompt != null)
+                    interactionPrompt.SetActive(false);
+
+                Debug.Log(
+                    "Starting NPC Dialogue: " + dialogue.dialogueID
+                );
+
+                dialogueManager.StartDialogue(dialogue);
+                return;
+            }
         }
-        // Dialog lanjutan.
-        else
+
+        Debug.Log("NPC: All dialogues completed.");
+        RefreshInteractionPrompt();
+    }
+
+    private bool HasPendingDialogue()
+    {
+        if (dialogues == null || dialogues.Count == 0)
+            return false;
+
+        foreach (DialogueData dialogue in dialogues)
         {
-            selectedDialogue = repeatDialogueData;
+            if (dialogue == null)
+                continue;
+
+            if (!storyManager.IsDialogueCompleted(dialogue.dialogueID))
+                return true;
         }
 
-        if (selectedDialogue == null)
-        {
-            Debug.LogError("Selected Dialogue Data is missing!");
-            return;
-        }
-
-        if (interactionPrompt != null)
-            interactionPrompt.SetActive(false);
-
-        dialogueManager.StartDialogue(selectedDialogue);
+        return false;
     }
 
     private void RefreshInteractionPrompt()
     {
-        if (interactionPrompt == null)
+        if (interactionPrompt == null ||
+            dialogueManager == null ||
+            storyManager == null)
             return;
 
         bool canShowPrompt =
             playerInRange &&
             !dialogueManager.IsDialogueActive &&
-            !AreAllDialoguesCompleted();
+            HasPendingDialogue();
 
         interactionPrompt.SetActive(canShowPrompt);
-    }
-
-    private bool AreAllDialoguesCompleted()
-    {
-        if (dialogueData == null || repeatDialogueData == null)
-            return false;
-
-        bool firstCompleted =
-            storyManager.IsDialogueCompleted(dialogueData.dialogueID);
-
-        bool followUpCompleted =
-            storyManager.IsDialogueCompleted(repeatDialogueData.dialogueID);
-
-        return firstCompleted && followUpCompleted;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -142,7 +143,6 @@ public class NPCInteraction : MonoBehaviour
         playerInRange = true;
 
         Debug.Log("Player is near NPC: " + gameObject.name);
-        Debug.Log("Press ENTER to interact.");
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -160,7 +160,24 @@ public class NPCInteraction : MonoBehaviour
 
     private void HandleDialogueEnded(DialogueData dialogue)
     {
+        if (dialogue == null)
+            return;
+
+        // Pastikan dialog berasal dari NPC ini.
+        if (dialogues == null || !dialogues.Contains(dialogue))
+            return;
+
         Debug.Log("NPC dialogue ended: " + dialogue.dialogueID);
+
+        // Update Quest Objective.
+        if (QuestManager.Instance != null)
+        {
+            QuestManager.Instance.AddObjectiveProgress(
+                questTargetID,
+                QuestObjectiveType.TalkToNPC,
+                1
+            );
+        }
 
         RefreshInteractionPrompt();
     }

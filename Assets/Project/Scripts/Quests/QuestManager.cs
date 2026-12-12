@@ -471,4 +471,26 @@ public class QuestManager : MonoBehaviour
             quest => quest != null && quest.questID == questID
         );
     }
+
+    [ContextMenu("Testing/Reset QUEST_001 Progress")]
+    public void ResetQuest001ForTesting()
+    {
+        const string questID = "QUEST_001";
+
+        activeQuests.RemoveAll(
+            quest => quest != null && quest.questID == questID
+        );
+
+        completedQuests.RemoveAll(
+            quest => quest != null && quest.questID == questID
+        );
+
+        objectiveProgress.Remove(questID);
+
+        SaveQuestProgress();
+
+        Debug.Log(
+            "QUEST_001 reset successfully. Ready for testing!"
+        );
+    }
 }

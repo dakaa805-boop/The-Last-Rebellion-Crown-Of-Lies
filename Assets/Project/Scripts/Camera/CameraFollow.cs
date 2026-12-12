@@ -1,13 +1,42 @@
 
+using System.Collections;
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
+    [Header("Target")]
     [SerializeField] private Transform target;
+
+    [Header("Camera Settings")]
     [SerializeField] private float smoothSpeed = 8f;
 
     private Vector3 followPosition;
     private Vector3 shakeOffset;
+    private CameraBounds cameraBounds;
+
+    private void Awake()
+    {
+        followPosition = transform.position;
+        cameraBounds = GetComponent<CameraBounds>();
+    }
+
+    private IEnumerator Start()
+    {
+        while (target == null)
+        {
+            GameObject player =
+                GameObject.FindGameObjectWithTag("Player");
+
+            if (player != null)
+            {
+                target = player.transform;
+                Debug.Log("Camera Follow: Player ditemukan!");
+                break;
+            }
+
+            yield return null;
+        }
+    }
 
     private void LateUpdate()
     {
@@ -25,7 +54,15 @@ public class CameraFollow : MonoBehaviour
             smoothSpeed * Time.deltaTime
         );
 
-        transform.position = followPosition + shakeOffset;
+        Vector3 finalPosition = followPosition + shakeOffset;
+
+        if (cameraBounds != null)
+        {
+            finalPosition =
+                cameraBounds.ClampPosition(finalPosition);
+        }
+
+        transform.position = finalPosition;
     }
 
     public void SetShakeOffset(Vector3 offset)

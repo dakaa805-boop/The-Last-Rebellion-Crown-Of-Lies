@@ -9,6 +9,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     [SerializeField] private bool isBoss = false;
     [SerializeField] private BossHealthBar bossHealthBar;
     
+    [Header("Quest Settings")]
+    [SerializeField] private string questTargetID = "";
 
     private int currentHealth;
     private DamageFlash damageFlash;
@@ -101,6 +103,23 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         if (isDead) return;
         isDead = true;
+
+        // Quest Progress
+        if (!isBoss && !string.IsNullOrEmpty(questTargetID))
+        {
+            if (QuestManager.Instance != null)
+            {
+                QuestManager.Instance.AddObjectiveProgress(
+                    questTargetID,
+                    QuestObjectiveType.KillEnemy,
+                    1
+                );
+
+                Debug.Log(
+                    "Quest Kill Objective Updated: " + questTargetID
+                );
+            }
+        }
 
         if (isBoss)
         {

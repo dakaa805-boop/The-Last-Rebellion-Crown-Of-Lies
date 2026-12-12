@@ -1,19 +1,34 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
 {
+    public static PlayerController Instance { get; private set; }
+
     [Header("Character Stats")]
     [SerializeField] private CharacterStats characterStats;
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    private bool movementEnabled = true;
 
-    public Vector2 FacingDirection { get; private set; }
-        = Vector2.down;
+    public Vector2 FacingDirection { get; private set; } = Vector2.down;
+
+    public bool MovementEnabled => movementEnabled;
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
+        DontDestroyOnLoad(gameObject);
+
         rb = GetComponent<Rigidbody2D>();
 
         if (characterStats == null)
@@ -25,6 +40,12 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (!movementEnabled)
+        {
+            moveInput = Vector2.zero;
+            return;
+        }
+
         moveInput = new Vector2(
             Input.GetAxisRaw("Horizontal"),
             Input.GetAxisRaw("Vertical")
@@ -38,15 +59,36 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!movementEnabled)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         float currentSpeed = characterStats != null
             ? characterStats.MovementSpeed
             : 5f;
 
         rb.linearVelocity = moveInput * currentSpeed;
+    }
 
-        if (moveInput != Vector2.zero)
+    public void SetMovementEnabled(bool enabled)
+    {
+        movementEnabled = enabled;
+
+        if (!movementEnabled)
         {
-            //Debug.Log("Current Movement Speed: " + currentSpeed);
+            moveInput = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
+
+        Debug.Log("Player Movement: " +
+            (movementEnabled ? "Enabled" : "Disabled"));
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }
