@@ -61,6 +61,10 @@ public class EnemyAI : MonoBehaviour
     private void Update()
     {
         if (player == null)
+            FindPlayer();
+
+
+        if (player == null)
             return;
 
         float distance = Vector2.Distance(
@@ -126,6 +130,18 @@ public class EnemyAI : MonoBehaviour
         if (spriteRenderer != null)
         {
             spriteRenderer.color = originalColor;
+        }
+    }
+
+    private void FindPlayer()
+    {
+        GameObject playerObject =
+            GameObject.FindGameObjectWithTag("Player");
+
+        if (playerObject != null)
+        {
+            player = playerObject.transform;
+            Debug.Log("EnemyAI berhasil menemukan Player!");
         }
     }
 }

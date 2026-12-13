@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,11 +6,13 @@ public class AreaTransitionManager : MonoBehaviour
 {
     public static AreaTransitionManager Instance { get; private set; }
 
-    [Header("Transition Settings")]
+    [Header("Default Transition Settings")]
     [SerializeField] private string destinationScene = "ForsakenWoods_02";
     [SerializeField] private string spawnPointName = "PlayerSpawnPoint";
 
     private bool isTransitioning;
+
+    public bool IsTransitioning => isTransitioning;
 
     private void Awake()
     {
@@ -25,10 +26,25 @@ public class AreaTransitionManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    // Kompatibilitas dengan AreaExitTrigger lama.
     public void TransitionToNextArea()
+    {
+        TransitionToScene(destinationScene, spawnPointName);
+    }
+
+    // Sistem transisi fleksibel untuk Story Trigger.
+    public void TransitionToScene(
+        string targetScene,
+        string targetSpawnPoint = "PlayerSpawnPoint")
     {
         if (isTransitioning)
             return;
+
+        if (string.IsNullOrWhiteSpace(targetScene))
+        {
+            Debug.LogError("Nama Scene tujuan kosong!");
+            return;
+        }
 
         if (PlayerController.Instance == null)
         {
@@ -36,10 +52,22 @@ public class AreaTransitionManager : MonoBehaviour
             return;
         }
 
-        StartCoroutine(LoadNextArea());
+        if (!Application.CanStreamedLevelBeLoaded(targetScene))
+        {
+            Debug.LogError(
+                "Scene tidak tersedia di Build Profiles: " + targetScene
+            );
+            return;
+        }
+
+        StartCoroutine(
+            LoadTargetScene(targetScene, targetSpawnPoint)
+        );
     }
 
-    private IEnumerator LoadNextArea()
+    private IEnumerator LoadTargetScene(
+        string targetScene,
+        string targetSpawnPoint)
     {
         isTransitioning = true;
 
@@ -47,14 +75,15 @@ public class AreaTransitionManager : MonoBehaviour
 
         player.SetMovementEnabled(false);
 
-        Debug.Log("Loading Area: " + destinationScene);
+        Debug.Log("Loading Scene: " + targetScene);
 
         AsyncOperation operation =
-            SceneManager.LoadSceneAsync(destinationScene);
+            SceneManager.LoadSceneAsync(targetScene);
 
         if (operation == null)
         {
-            Debug.LogError("Gagal memuat Scene: " + destinationScene);
+            Debug.LogError("Gagal memuat Scene: " + targetScene);
+
             player.SetMovementEnabled(true);
             isTransitioning = false;
             yield break;
@@ -63,11 +92,13 @@ public class AreaTransitionManager : MonoBehaviour
         while (!operation.isDone)
             yield return null;
 
-        GameObject spawnPoint = GameObject.Find(spawnPointName);
+        GameObject spawnPoint = GameObject.Find(targetSpawnPoint);
 
         if (spawnPoint == null)
         {
-            Debug.LogError("PlayerSpawnPoint tidak ditemukan!");
+            Debug.LogError(
+                "Spawn Point tidak ditemukan: " + targetSpawnPoint
+            );
 
             player.SetMovementEnabled(true);
             isTransitioning = false;
@@ -79,11 +110,16 @@ public class AreaTransitionManager : MonoBehaviour
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
 
         if (rb != null)
+        {
             rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+        }
 
         player.SetMovementEnabled(true);
 
-        Debug.Log("AREA TRANSITION SUCCESSFUL!");
+        Debug.Log("SCENE TRANSITION SUCCESSFUL!");
+        Debug.Log("Destination: " + targetScene);
+        Debug.Log("Spawn Point: " + targetSpawnPoint);
 
         isTransitioning = false;
     }
