@@ -58,6 +58,9 @@ public class RangedEnemyAI : MonoBehaviour
 
     private void Update()
     {
+        if (player == null)
+            FindPlayer();
+
         if (player == null) return;
 
         float distance = Vector2.Distance(
@@ -117,4 +120,15 @@ public class RangedEnemyAI : MonoBehaviour
         player = target;
     }
 
+    private void FindPlayer()
+    {
+        GameObject playerObject =
+            GameObject.FindGameObjectWithTag("Player");
+
+        if (playerObject != null)
+        {
+            player = playerObject.transform;
+            Debug.Log("RangedEnemyAI berhasil menemukan Player!");
+        }
+    }
 }
