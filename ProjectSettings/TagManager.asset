@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - NPC
   layers:
   - Default
   - TransparentFX
@@ -49,6 +50,9 @@ TagManager:
     locked: 0
   - name: Environment
     uniqueID: 524612115
+    locked: 0
+  - name: NPC
+    uniqueID: 4023412967
     locked: 0
   - name: Player
     uniqueID: 717055875
