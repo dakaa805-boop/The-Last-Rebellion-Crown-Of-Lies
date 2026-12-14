@@ -66,8 +66,8 @@ public class AreaTransitionManager : MonoBehaviour
     }
 
     private IEnumerator LoadTargetScene(
-        string targetScene,
-        string targetSpawnPoint)
+       string targetScene,
+       string targetSpawnPoint)
     {
         isTransitioning = true;
 
@@ -92,6 +92,7 @@ public class AreaTransitionManager : MonoBehaviour
         while (!operation.isDone)
             yield return null;
 
+        // Find Spawn Point
         GameObject spawnPoint = GameObject.Find(targetSpawnPoint);
 
         if (spawnPoint == null)
@@ -105,14 +106,26 @@ public class AreaTransitionManager : MonoBehaviour
             yield break;
         }
 
+        // Move Player
         player.transform.position = spawnPoint.transform.position;
 
+        // Reset Rigidbody
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
 
         if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
+        }
+
+        // Save Last Visited Area
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.SetLastVisitedArea(targetScene);
+        }
+        else
+        {
+            Debug.LogError("SaveManager tidak ditemukan!");
         }
 
         player.SetMovementEnabled(true);

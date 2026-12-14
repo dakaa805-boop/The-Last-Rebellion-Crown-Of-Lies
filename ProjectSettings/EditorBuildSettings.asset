@@ -9,16 +9,16 @@ EditorBuildSettings:
     path: Assets/Project/Prefabs/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
-    path: Assets/Project/Scenes/ForsakenWoods_02.unity
+    path: Assets/Project/Scenes/AI/ForsakenWoods_02.unity
     guid: 9a0b2feb43c3a8c4ead7a29f346495dd
   - enabled: 1
-    path: Assets/Project/Scenes/ForsakenWoods_Battle_01.unity
+    path: Assets/Project/Scenes/AI/ForsakenWoods_Battle_01.unity
     guid: 856756199f92eab40a06a326fdb7ede9
   - enabled: 1
-    path: Assets/Project/Scenes/0.unity
+    path: Assets/Project/Scenes/AI/ForsakenWoods.unity
     guid: 9d56d21f1a52e03458f90a18ad4bb0ea
   - enabled: 1
-    path: Assets/Project/Scenes/ForsakenWoods_03.unity
+    path: Assets/Project/Scenes/AI/ForsakenWoods_03.unity
     guid: d2d02e87d82f56740b01aed2c148bc95
   - enabled: 1
     path: Assets/Project/Scenes/Guild.unity

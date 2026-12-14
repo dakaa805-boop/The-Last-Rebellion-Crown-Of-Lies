@@ -43,7 +43,6 @@ public class QuestManager : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
 
         Debug.Log("QuestManager initialized!");
     }

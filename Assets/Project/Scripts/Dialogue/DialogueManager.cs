@@ -25,7 +25,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+
     }
 
     public void StartDialogue(DialogueData dialogue)
