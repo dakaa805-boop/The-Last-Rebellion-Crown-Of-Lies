@@ -26,7 +26,6 @@ public class SaveManager : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
 
         LoadGame();
 
@@ -49,6 +48,9 @@ public class SaveManager : MonoBehaviour
 
         if (saveData.questProgress == null)
             saveData.questProgress = new QuestSaveData();
+
+        if (saveData.areaProgress == null)
+            saveData.areaProgress = new AreaProgressData();
 
         try
         {
@@ -104,6 +106,9 @@ public class SaveManager : MonoBehaviour
             if (saveData.questProgress == null)
                 saveData.questProgress = new QuestSaveData();
 
+            if (saveData.areaProgress == null)
+                saveData.areaProgress = new AreaProgressData();
+
             if (saveData.questProgress.activeQuests == null)
                 saveData.questProgress.activeQuests =
                     new System.Collections.Generic.List<QuestSaveEntry>();
@@ -119,6 +124,77 @@ public class SaveManager : MonoBehaviour
             Debug.LogError("Load Failed: " + exception.Message);
             saveData = new SaveData();
         }
+    }
+
+    public void UnlockArea(string areaID)
+    {
+        if (saveData.areaProgress == null)
+            saveData.areaProgress = new AreaProgressData();
+
+        if (!saveData.areaProgress.unlockedAreas.Contains(areaID))
+        {
+            saveData.areaProgress.unlockedAreas.Add(areaID);
+            SaveGame();
+
+            Debug.Log("Area Unlocked: " + areaID);
+        }
+    }
+
+    public void CompleteArea(string areaID)
+    {
+        if (saveData.areaProgress == null)
+            saveData.areaProgress = new AreaProgressData();
+
+        if (!saveData.areaProgress.completedAreas.Contains(areaID))
+        {
+            saveData.areaProgress.completedAreas.Add(areaID);
+            SaveGame();
+
+            Debug.Log("Area Completed: " + areaID);
+        }
+    }
+
+    public void CompleteBattle(string battleID)
+    {
+        if (saveData.areaProgress == null)
+            saveData.areaProgress = new AreaProgressData();
+
+        if (!saveData.areaProgress.completedBattles.Contains(battleID))
+        {
+            saveData.areaProgress.completedBattles.Add(battleID);
+            SaveGame();
+
+            Debug.Log("Battle Completed: " + battleID);
+        }
+    }
+
+    public void SetLastVisitedArea(string areaID)
+    {
+        if (saveData.areaProgress == null)
+            saveData.areaProgress = new AreaProgressData();
+
+        saveData.areaProgress.lastVisitedArea = areaID;
+        SaveGame();
+
+        Debug.Log("Last Visited Area: " + areaID);
+    }
+
+    public bool IsAreaUnlocked(string areaID)
+    {
+        return saveData.areaProgress != null &&
+               saveData.areaProgress.unlockedAreas.Contains(areaID);
+    }
+
+    public bool IsAreaCompleted(string areaID)
+    {
+        return saveData.areaProgress != null &&
+               saveData.areaProgress.completedAreas.Contains(areaID);
+    }
+
+    public bool IsBattleCompleted(string battleID)
+    {
+        return saveData.areaProgress != null &&
+               saveData.areaProgress.completedBattles.Contains(battleID);
     }
 
     public void DeleteSave()

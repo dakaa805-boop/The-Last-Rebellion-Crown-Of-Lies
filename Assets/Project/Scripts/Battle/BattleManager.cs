@@ -13,6 +13,11 @@ public class BattleManager : MonoBehaviour
     [Header("Battle Settings")]
     [SerializeField] private bool startBattleOnSceneLoad = true;
 
+    [Header("Progression")]
+    [SerializeField] private string battleID = "BATTLE_001";
+    [SerializeField] private string completedAreaID = "ForsakenWoods_Battle_01";
+    [SerializeField] private string nextAreaID = "ForsakenWoods_03";
+
     private bool battleFinished;
 
     private void Start()
@@ -53,9 +58,19 @@ public class BattleManager : MonoBehaviour
 
         Debug.Log("BATTLE COMPLETED! PLAYER VICTORY!");
 
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.CompleteBattle(battleID);
+            SaveManager.Instance.CompleteArea(completedAreaID);
+            SaveManager.Instance.UnlockArea(nextAreaID);
+        }
+        else
+        {
+            Debug.LogError("SaveManager tidak ditemukan!");
+        }
+
         Invoke(nameof(LoadNextScene), 3f);
     }
-
     private void LoadNextScene()
     {
         if (AreaTransitionManager.Instance == null)

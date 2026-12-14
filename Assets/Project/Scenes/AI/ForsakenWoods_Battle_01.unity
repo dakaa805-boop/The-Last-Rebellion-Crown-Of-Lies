@@ -271,6 +271,9 @@ MonoBehaviour:
   nextSceneName: ForsakenWoods_03
   nextSpawnPoint: PlayerSpawnPoint
   startBattleOnSceneLoad: 1
+  battleID: BATTLE_001
+  completedAreaID: ForsakenWoods_Battle_01
+  nextAreaID: ForsakenWoods_03
 --- !u!1 &721353777
 GameObject:
   m_ObjectHideFlags: 0
