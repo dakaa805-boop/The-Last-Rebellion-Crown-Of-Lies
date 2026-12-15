@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "856344750954",
+    "project_id": "thelastrebellioncrownoflies",
+    "storage_bucket": "thelastrebellioncrownoflies.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:856344750954:android:51551adb30138652ab5313",
+        "android_client_info": {
+          "package_name": "com.crownofashes.game"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnlmTD4PEHoY-cMMqQCOBJA2JphElOuIM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
