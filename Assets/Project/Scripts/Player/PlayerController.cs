@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private bool movementEnabled = true;
+    private SpriteRenderer spriteRenderer;
 
     public Vector2 FacingDirection { get; private set; } = Vector2.down;
 
@@ -39,6 +40,8 @@ public class PlayerController : MonoBehaviour
 
         if (characterStats == null)
             Debug.LogError("CharacterStats not found on Player!");
+        
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     private void Update()
@@ -70,6 +73,15 @@ public class PlayerController : MonoBehaviour
             {
                 graphic.flipX = false;
             }
+        }
+
+        if (moveInput.x > 0)
+        {
+            spriteRenderer.flipX = true;
+        }
+        else if (moveInput.x < 0)
+        {
+            spriteRenderer.flipX = false;
         }
     }
     private void FixedUpdate()

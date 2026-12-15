@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using TMPro;
+using System;
 
 public class PlayerCurrency : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class PlayerCurrency : MonoBehaviour
     private int currentGold;
 
     public int CurrentGold => currentGold;
+    public event Action<int> OnGoldChanged;
 
     private void Start()
     {
@@ -100,8 +102,8 @@ public class PlayerCurrency : MonoBehaviour
     private void UpdateGoldUI()
     {
         if (goldText != null)
-        {
             goldText.text = "GOLD: " + currentGold;
-        }
+
+        OnGoldChanged?.Invoke(currentGold);
     }
 }

@@ -21,17 +21,31 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private GameObject shopPanel;
     [SerializeField] private KeyCode toggleKey = KeyCode.B;
 
+    [Header("Safe Zone Access")]
+    [SerializeField] private bool isPlayerInSafeZone;
+
 
 
     private void Start()
     {
-        RefreshGoldUI();
+        if (playerCurrency == null && PlayerController.Instance != null)
+        {
+            playerCurrency =
+                PlayerController.Instance.GetComponent<PlayerCurrency>();
+        }
+
+        if (playerCurrency == null)
+        {
+            Debug.LogError("PlayerCurrency tidak ditemukan!");
+            return;
+        }
+
+        UpdateShopGoldUI(playerCurrency.CurrentGold);
+
         CreateShopItems();
 
         if (shopPanel != null)
-        {
             shopPanel.SetActive(false);
-        }
     }
 
     private void Update()
@@ -47,8 +61,14 @@ public class ShopManager : MonoBehaviour
         if (shopPanel == null)
             return;
 
+        if (!isPlayerInSafeZone)
+        {
+            Debug.Log("Shop hanya bisa dibuka di Safe Zone!");
+            return;
+        }
+
         shopPanel.SetActive(!shopPanel.activeSelf);
-    }
+    }   
 
     private void CreateShopItems()
     {
@@ -69,6 +89,12 @@ public class ShopManager : MonoBehaviour
 
     private void BuyItem(ItemData item)
     {
+        if (!isPlayerInSafeZone)
+        {
+            Debug.LogWarning("Tidak bisa membeli item di luar Safe Zone!");
+            return;
+        }
+
         if (item == null || playerCurrency == null || inventory == null)
             return;
 
@@ -113,6 +139,13 @@ public class ShopManager : MonoBehaviour
 
     private void SellItem(ItemData item)
     {
+
+        if (!isPlayerInSafeZone)
+        {
+            Debug.LogWarning("Tidak bisa menjual item di luar Safe Zone!");
+            return;
+        }
+
         if (item == null || playerCurrency == null || inventory == null)
             return;
 
@@ -150,6 +183,35 @@ public class ShopManager : MonoBehaviour
         {
             goldText.text =
                 "GOLD: " + playerCurrency.GetGold();
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (playerCurrency != null)
+            playerCurrency.OnGoldChanged += UpdateShopGoldUI;
+    }
+
+    private void OnDisable()
+    {
+        if (playerCurrency != null)
+            playerCurrency.OnGoldChanged -= UpdateShopGoldUI;
+    }
+
+    private void UpdateShopGoldUI(int amount)
+    {
+        if (goldText != null)
+            goldText.text = "Gold: " + amount;
+    }
+
+    public void SetPlayerInSafeZone(bool inside)
+    {
+        isPlayerInSafeZone = inside;
+
+        // Tutup Shop otomatis ketika keluar Safe Zone.
+        if (!inside && shopPanel != null)
+        {
+            shopPanel.SetActive(false);
         }
     }
 }

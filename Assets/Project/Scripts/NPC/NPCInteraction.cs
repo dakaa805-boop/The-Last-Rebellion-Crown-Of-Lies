@@ -23,6 +23,7 @@ public class NPCInteraction : MonoBehaviour
     [SerializeField] private GameObject interactionPrompt;
 
     [Header("Endless Trial Guardian")]
+    [SerializeField] private WaveManager waveManager;
     [SerializeField] private bool isEndlessTrialGuardian = false;
     [SerializeField] private int requiredWave = 10;
     [SerializeField] private DialogueData notQualifiedDialogue;
@@ -222,6 +223,24 @@ public class NPCInteraction : MonoBehaviour
     {
         if (dialogue == null)
             return;
+
+        // Mulai wave setelah dialog ujian Guardian selesai.
+        if (isEndlessTrialGuardian &&
+            dialogue == notQualifiedDialogue)
+        {
+            if (waveManager != null)
+            {
+                if (!waveManager.EncounterStarted)
+                {
+                    Debug.Log("Guardian dialogue selesai. Memulai Wave!");
+                    waveManager.BeginEncounter();
+                }
+            }
+            else
+            {
+                Debug.LogError("WaveManager belum di-assign pada NPC Guardian!");
+            }
+        }
 
         bool belongsToThisNPC =
             (dialogues != null && dialogues.Contains(dialogue)) ||
