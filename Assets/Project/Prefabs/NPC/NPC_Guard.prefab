@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -5982685184075510987, guid: e152e66bb8ea72a428e35173a08e6d93, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -148,3 +148,9 @@ MonoBehaviour:
   playerTag: Player
   interactionKey: 110
   interactionPrompt: {fileID: 0}
+  waveManager: {fileID: 0}
+  isEndlessTrialGuardian: 0
+  requiredWave: 10
+  notQualifiedDialogue: {fileID: 0}
+  qualifiedDialogue: {fileID: 0}
+  nextStageAccess: {fileID: 0}
