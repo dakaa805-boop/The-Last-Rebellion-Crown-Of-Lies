@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -19,6 +18,9 @@ public class SaveData
     [Header("Area Progress")]
     public AreaProgressData areaProgress;
 
+    [Header("Endless Trial Progress")]
+    public EndlessTrialProgress endlessTrialProgress;
+
     [Header("Player Currency")]
     public int gold;
     public bool hasGoldData;
@@ -29,16 +31,21 @@ public class SaveData
     public float playerMana;
 
     [Header("Inventory and Equipment")]
-    public List<SavedInventoryStack> inventory = new List<SavedInventoryStack>();
-    public List<SavedEquipmentSlot> equipment = new List<SavedEquipmentSlot>();
-    public List<SavedRelicSlot> relics = new List<SavedRelicSlot>();
+    public List<SavedInventoryStack> inventory =
+        new List<SavedInventoryStack>();
+
+    public List<SavedEquipmentSlot> equipment =
+        new List<SavedEquipmentSlot>();
+
+    public List<SavedRelicSlot> relics =
+        new List<SavedRelicSlot>();
 
     public SaveData()
     {
         storyProgress = new StoryProgress();
         questProgress = new QuestSaveData();
         areaProgress = new AreaProgressData();
-    
+        endlessTrialProgress = new EndlessTrialProgress();
     }
 }
 

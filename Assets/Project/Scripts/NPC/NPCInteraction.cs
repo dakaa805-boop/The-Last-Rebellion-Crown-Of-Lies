@@ -5,7 +5,8 @@ using UnityEngine;
 public class NPCInteraction : MonoBehaviour
 {
     [Header("NPC Dialogues")]
-    [SerializeField] private List<DialogueData> dialogues =
+    [SerializeField]
+    private List<DialogueData> dialogues =
         new List<DialogueData>();
 
     [Header("Story Reference")]
@@ -20,6 +21,13 @@ public class NPCInteraction : MonoBehaviour
 
     [Header("Interaction UI")]
     [SerializeField] private GameObject interactionPrompt;
+
+    [Header("Endless Trial Guardian")]
+    [SerializeField] private bool isEndlessTrialGuardian = false;
+    [SerializeField] private int requiredWave = 10;
+    [SerializeField] private DialogueData notQualifiedDialogue;
+    [SerializeField] private DialogueData qualifiedDialogue;
+    [SerializeField] private GameObject nextStageAccess;
 
     private bool playerInRange;
     private DialogueManager dialogueManager;
@@ -45,10 +53,10 @@ public class NPCInteraction : MonoBehaviour
 
         dialogueManager.OnDialogueEnded += HandleDialogueEnded;
 
-        Debug.Log(
-            "NPCInteraction initialized: " + gameObject.name +
-            " | Dialogue Count: " + dialogues.Count
-        );
+        if (isEndlessTrialGuardian)
+            RefreshQualificationAccess();
+
+        Debug.Log("NPCInteraction initialized: " + gameObject.name);
     }
 
     private void OnDestroy()
@@ -73,13 +81,18 @@ public class NPCInteraction : MonoBehaviour
 
     private void StartNPCDialogue()
     {
+        if (isEndlessTrialGuardian)
+        {
+            CheckGuardianQualification();
+            return;
+        }
+
         if (dialogues == null || dialogues.Count == 0)
         {
             Debug.LogWarning("NPC has no dialogues assigned!");
             return;
         }
 
-        // Cari dialog pertama yang belum selesai.
         foreach (DialogueData dialogue in dialogues)
         {
             if (dialogue == null)
@@ -87,33 +100,86 @@ public class NPCInteraction : MonoBehaviour
 
             if (!storyManager.IsDialogueCompleted(dialogue.dialogueID))
             {
-                if (interactionPrompt != null)
-                    interactionPrompt.SetActive(false);
-
-                Debug.Log(
-                    "Starting NPC Dialogue: " + dialogue.dialogueID
-                );
-
+                interactionPrompt?.SetActive(false);
                 dialogueManager.StartDialogue(dialogue);
                 return;
             }
         }
 
         Debug.Log("NPC: All dialogues completed.");
-        RefreshInteractionPrompt();
+    }
+
+    private void CheckGuardianQualification()
+    {
+        if (SaveManager.Instance == null ||
+            SaveManager.Instance.Data == null ||
+            SaveManager.Instance.Data.endlessTrialProgress == null)
+        {
+            Debug.LogError("Endless Trial progress not found!");
+            return;
+        }
+
+        int highestWave =
+            SaveManager.Instance.Data.endlessTrialProgress.highestWave;
+
+        Debug.Log("Guardian Check - Highest Wave: " + highestWave);
+
+        if (highestWave >= requiredWave)
+        {
+            SaveManager.Instance.Data.endlessTrialProgress
+                .qualificationCompleted = true;
+
+            SaveManager.Instance.SaveGame();
+
+            RefreshQualificationAccess();
+
+            if (qualifiedDialogue != null)
+                dialogueManager.StartDialogue(qualifiedDialogue);
+            else
+                Debug.LogWarning("Qualified dialogue is not assigned!");
+        }
+        else
+        {
+            if (notQualifiedDialogue != null)
+                dialogueManager.StartDialogue(notQualifiedDialogue);
+            else
+                Debug.LogWarning("Not qualified dialogue is not assigned!");
+        }
+
+        interactionPrompt?.SetActive(false);
+    }
+
+    private void RefreshQualificationAccess()
+    {
+        if (!isEndlessTrialGuardian || nextStageAccess == null)
+            return;
+
+        bool qualified = false;
+
+        if (SaveManager.Instance != null &&
+            SaveManager.Instance.Data != null &&
+            SaveManager.Instance.Data.endlessTrialProgress != null)
+        {
+            qualified = SaveManager.Instance.Data.endlessTrialProgress
+                .qualificationCompleted;
+        }
+
+        nextStageAccess.SetActive(qualified);
     }
 
     private bool HasPendingDialogue()
     {
-        if (dialogues == null || dialogues.Count == 0)
+        if (isEndlessTrialGuardian)
+            return notQualifiedDialogue != null ||
+                   qualifiedDialogue != null;
+
+        if (dialogues == null)
             return false;
 
         foreach (DialogueData dialogue in dialogues)
         {
-            if (dialogue == null)
-                continue;
-
-            if (!storyManager.IsDialogueCompleted(dialogue.dialogueID))
+            if (dialogue != null &&
+                !storyManager.IsDialogueCompleted(dialogue.dialogueID))
                 return true;
         }
 
@@ -141,8 +207,6 @@ public class NPCInteraction : MonoBehaviour
             return;
 
         playerInRange = true;
-
-        Debug.Log("Player is near NPC: " + gameObject.name);
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -151,11 +215,7 @@ public class NPCInteraction : MonoBehaviour
             return;
 
         playerInRange = false;
-
-        if (interactionPrompt != null)
-            interactionPrompt.SetActive(false);
-
-        Debug.Log("Player left NPC interaction range.");
+        interactionPrompt?.SetActive(false);
     }
 
     private void HandleDialogueEnded(DialogueData dialogue)
@@ -163,14 +223,17 @@ public class NPCInteraction : MonoBehaviour
         if (dialogue == null)
             return;
 
-        // Pastikan dialog berasal dari NPC ini.
-        if (dialogues == null || !dialogues.Contains(dialogue))
+        bool belongsToThisNPC =
+            (dialogues != null && dialogues.Contains(dialogue)) ||
+            (isEndlessTrialGuardian &&
+             (dialogue == notQualifiedDialogue ||
+              dialogue == qualifiedDialogue));
+
+        if (!belongsToThisNPC)
             return;
 
-        Debug.Log("NPC dialogue ended: " + dialogue.dialogueID);
-
-        // Update Quest Objective.
-        if (QuestManager.Instance != null)
+        if (QuestManager.Instance != null &&
+            !string.IsNullOrEmpty(questTargetID))
         {
             QuestManager.Instance.AddObjectiveProgress(
                 questTargetID,

@@ -9,13 +9,13 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
+  - Enemy
+  - SafeZoneBarrier
+  - PlayerProjectile
+  - EnemyProjectile
   - 
   - 
   - 
@@ -59,6 +59,12 @@ TagManager:
     locked: 0
   - name: Foreground
     uniqueID: 1680263241
+    locked: 0
+  - name: Enemy
+    uniqueID: 2351330535
+    locked: 0
+  - name: SafeZoneBarrier
+    uniqueID: 2280935177
     locked: 0
   m_RenderingLayers:
   - Default

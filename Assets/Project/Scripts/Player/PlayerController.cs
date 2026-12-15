@@ -9,6 +9,9 @@ public class PlayerController : MonoBehaviour
     [Header("Character Stats")]
     [SerializeField] private CharacterStats characterStats;
 
+    [Header("Character Graphic")]
+    [SerializeField] private SpriteRenderer graphic;
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private bool movementEnabled = true;
@@ -55,8 +58,20 @@ public class PlayerController : MonoBehaviour
         {
             FacingDirection = moveInput;
         }
-    }
 
+        // Flip Character Graphic
+        if (graphic != null)
+        {
+            if (moveInput.x < 0)
+            {
+                graphic.flipX = true;
+            }
+            else if (moveInput.x > 0)
+            {
+                graphic.flipX = false;
+            }
+        }
+    }
     private void FixedUpdate()
     {
         if (!movementEnabled)

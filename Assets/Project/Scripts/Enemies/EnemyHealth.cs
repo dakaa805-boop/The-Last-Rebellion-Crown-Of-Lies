@@ -81,6 +81,16 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         bossGoldReward = reward;
     }
 
+    public void ConfigureEndlessTrialHealth(int newMaxHealth)
+    {
+        if (isBoss) return;
+
+        maxHealth = Mathf.Max(1, newMaxHealth);
+        currentHealth = maxHealth;
+
+        Debug.Log("Endless Enemy HP: " + currentHealth);
+    }
+
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
@@ -103,6 +113,29 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         if (isDead) return;
         isDead = true;
+
+        // Enemy Kill Reward
+        PlayerController player = PlayerController.Instance;
+
+        if (player != null)
+        {
+            PlayerCurrency currency =
+                player.GetComponent<PlayerCurrency>();
+
+            if (currency != null)
+            {
+                currency.AddGold(2);
+                Debug.Log("Enemy defeated! +2 Gold");
+            }
+            else
+            {
+                Debug.LogWarning("PlayerCurrency not found!");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("PlayerController not found!");
+        }
 
         // Quest Progress
         if (!isBoss && !string.IsNullOrEmpty(questTargetID))

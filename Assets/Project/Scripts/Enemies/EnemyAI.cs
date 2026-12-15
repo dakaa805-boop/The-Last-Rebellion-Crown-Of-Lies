@@ -100,6 +100,13 @@ public class EnemyAI : MonoBehaviour
         Debug.Log("Enemy menyerang Player!");
     }
 
+    public void ConfigureEndlessTrialDamage(int newDamage)
+    {
+        attackDamage = Mathf.Max(1, newDamage);
+
+        Debug.Log("Endless Enemy Damage: " + attackDamage);
+    }
+
     public void SetTarget(Transform target)
     {
         player = target;

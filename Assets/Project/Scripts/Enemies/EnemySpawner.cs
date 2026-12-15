@@ -1,20 +1,16 @@
-
 using UnityEngine;
 using System.Collections.Generic;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [Header("Player Target")]
+    [Header("Player")]
     [SerializeField] private Transform player;
 
-    [Header("Enemy Prefabs")]
+    [Header("Melee Enemy")]
     [SerializeField] private GameObject meleePrefab;
-    [SerializeField] private GameObject rangedPrefab;
 
     [Header("Spawn Points")]
     [SerializeField] private Transform[] spawnPoints;
-
-
 
     private readonly List<GameObject> spawnedEnemies =
         new List<GameObject>();
@@ -28,56 +24,65 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    public void SpawnWave(int meleeCount, int rangedCount)
+    public void SpawnWave(
+        int enemyCount,
+        int enemyHealth,
+        int enemyDamage)
     {
-        if (spawnPoints == null || spawnPoints.Length == 0)
+        if (player == null)
         {
-            Debug.LogWarning("Spawn Points belum diatur!");
+            Debug.LogError("Player belum di-assign!");
             return;
         }
 
-        if (meleePrefab == null || rangedPrefab == null)
+        if (meleePrefab == null)
         {
-            Debug.LogWarning("Enemy Prefab belum diatur!");
+            Debug.LogError("Melee Prefab belum di-assign!");
+            return;
+        }
+
+        if (spawnPoints == null || spawnPoints.Length == 0)
+        {
+            Debug.LogError("Spawn Points belum diatur!");
             return;
         }
 
         spawnedEnemies.Clear();
 
-        SpawnEnemyType(meleePrefab, meleeCount);
-        SpawnEnemyType(rangedPrefab, rangedCount);
-
-        Debug.Log("Wave berhasil di-spawn!");
-    }
-
-    private void SpawnEnemyType(GameObject prefab, int count)
-    {
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < enemyCount; i++)
         {
             Transform spawnPoint =
-                spawnPoints[spawnedEnemies.Count % spawnPoints.Length];
+                spawnPoints[i % spawnPoints.Length];
 
             GameObject enemy = Instantiate(
-                prefab,
+                meleePrefab,
                 spawnPoint.position,
                 Quaternion.identity
             );
 
-            EnemyAI meleeAI = enemy.GetComponent<EnemyAI>();
+            EnemyAI ai = enemy.GetComponent<EnemyAI>();
+            EnemyHealth health = enemy.GetComponent<EnemyHealth>();
 
-            if (meleeAI != null)
+            if (ai != null)
             {
-                meleeAI.SetTarget(player);
+                ai.SetTarget(player);
+                ai.ConfigureEndlessTrialDamage(enemyDamage);
             }
 
-            RangedEnemyAI rangedAI = enemy.GetComponent<RangedEnemyAI>();
-
-            if (rangedAI != null)
+            if (health != null)
             {
-                rangedAI.SetTarget(player);
+                health.ConfigureEndlessTrialHealth(enemyHealth);
+            }
+            else
+            {
+                Debug.LogError(
+                    "Enemy Prefab tidak memiliki EnemyHealth!"
+                );
             }
 
             spawnedEnemies.Add(enemy);
         }
+
+        Debug.Log("Spawned " + enemyCount + " Melee Enemies!");
     }
 }

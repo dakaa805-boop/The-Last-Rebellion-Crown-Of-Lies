@@ -1,8 +1,7 @@
-
 using UnityEngine;
-using System;
 using System.Collections;
 using TMPro;
+using System;
 
 public class WaveManager : MonoBehaviour
 {
@@ -10,30 +9,36 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private EnemySpawner enemySpawner;
 
     [Header("Wave Settings")]
-    [SerializeField] private int totalWaves = 3;
     [SerializeField] private float delayBetweenWaves = 3f;
+    [SerializeField] private bool endlessMode = false;
+    [SerializeField] private int totalWaves = 3;
+
+    [Header("Enemy Scaling")]
+    [SerializeField] private int baseEnemyCount = 3;
+    [SerializeField] private int baseEnemyHealth = 30;
+    [SerializeField] private int baseEnemyDamage = 10;
+
+    [SerializeField] private int healthIncreasePerWave = 5;
+    [SerializeField] private int damageIncreasePerWave = 1;
+    [SerializeField] private int enemiesIncreasePerWave = 1;
 
     [Header("UI")]
     [SerializeField] private TMP_Text waveText;
 
-    private int currentWave = 0;
+    private int currentWave;
     private bool encounterStarted;
     private bool encounterCompleted;
 
+    public bool EncounterCompleted => encounterCompleted;
+    public int CurrentWave => currentWave;
+    public bool EncounterStarted => encounterStarted;
+
     public event Action OnAllWavesCompleted;
 
-    public bool EncounterStarted => encounterStarted;
-    public bool EncounterCompleted => encounterCompleted;
-
-    // Dipanggil oleh AreaEncounterManager.
-    // Tidak ada wave yang berjalan otomatis saat game dimulai.
     public void BeginEncounter()
     {
         if (encounterStarted)
-        {
-            Debug.LogWarning("Encounter sudah pernah dimulai!");
             return;
-        }
 
         if (enemySpawner == null)
         {
@@ -41,106 +46,100 @@ public class WaveManager : MonoBehaviour
             return;
         }
 
-        if (totalWaves <= 0)
-        {
-            Debug.LogWarning("Total Waves harus lebih dari 0!");
-            return;
-        }
-
         encounterStarted = true;
         currentWave = 0;
 
-        Debug.Log("ENCOUNTER DIMULAI!");
-
-        StartCoroutine(StartWaveSequence());
+        StartCoroutine(StartEndlessWaves());
     }
 
-    private void SetWaveTextPosition(bool center)
+    private IEnumerator StartEndlessWaves()
     {
-        if (waveText == null)
-            return;
-
-        RectTransform rect = waveText.GetComponent<RectTransform>();
-
-        if (center)
-        {
-            rect.anchorMin = new Vector2(0.5f, 0.5f);
-            rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.pivot = new Vector2(0.5f, 0.5f);
-
-            rect.anchoredPosition = Vector2.zero;
-            rect.sizeDelta = new Vector2(800f, 100f);
-
-            waveText.alignment = TextAlignmentOptions.Center;
-            waveText.fontSize = 48;
-            waveText.textWrappingMode = TextWrappingModes.NoWrap;
-        }
-        else
-        {
-            rect.anchorMin = new Vector2(1f, 1f);
-            rect.anchorMax = new Vector2(1f, 1f);
-            rect.pivot = new Vector2(1f, 1f);
-
-            rect.anchoredPosition = new Vector2(-10f, 0f);
-            rect.sizeDelta = new Vector2(200f, 140f);
-
-            waveText.alignment = TextAlignmentOptions.Right;
-            waveText.fontSize = 28;
-            waveText.textWrappingMode = TextWrappingModes.NoWrap;
-        }
-    }
-
-    private IEnumerator StartWaveSequence()
-    {
-        while (currentWave < totalWaves)
+        while (endlessMode || currentWave < totalWaves)
         {
             currentWave++;
 
+            // Enemy Scaling
+            int enemyCount = baseEnemyCount +
+                (currentWave - 1) * enemiesIncreasePerWave;
+
+            int enemyHealth = baseEnemyHealth +
+                (currentWave - 1) * healthIncreasePerWave;
+
+            int enemyDamage = baseEnemyDamage +
+                (currentWave - 1) * damageIncreasePerWave;
+
+            enemyCount = Mathf.Max(1, enemyCount);
+            enemyHealth = Mathf.Max(1, enemyHealth);
+            enemyDamage = Mathf.Max(1, enemyDamage);
+
+            // Update UI
             if (waveText != null)
-            {
-                SetWaveTextPosition(false);
                 waveText.text = "WAVE " + currentWave;
-            }
 
             Debug.Log("WAVE " + currentWave + " DIMULAI!");
 
-            int meleeCount = 1 + currentWave;
-            int rangedCount = currentWave;
+            // Spawn Enemy
+            enemySpawner.SpawnWave(
+                enemyCount,
+                enemyHealth,
+                enemyDamage
+            );
 
-            enemySpawner.SpawnWave(meleeCount, rangedCount);
-
-            // Tunggu sampai semua musuh dalam wave mati.
+            // Wait until all enemies are defeated
             while (enemySpawner.AliveEnemyCount > 0)
             {
                 yield return new WaitForSeconds(0.5f);
             }
 
+            // Save Highest Completed Wave
+            if (SaveManager.Instance == null)
+            {
+                Debug.LogError("SaveManager Instance NULL!");
+            }
+            else if (SaveManager.Instance.Data == null)
+            {
+                Debug.LogError("SaveData NULL!");
+            }
+            else
+            {
+                if (SaveManager.Instance.Data.endlessTrialProgress == null)
+                {
+                    SaveManager.Instance.Data.endlessTrialProgress =
+                        new EndlessTrialProgress();
+                }
+
+                var progress =
+                    SaveManager.Instance.Data.endlessTrialProgress;
+
+                if (currentWave > progress.highestWave)
+                {
+                    progress.highestWave = currentWave;
+
+                    SaveManager.Instance.SaveGame(false);
+
+                    Debug.Log("Highest Wave Saved: " + progress.highestWave);
+                }
+            }
+
             Debug.Log("WAVE " + currentWave + " SELESAI!");
 
             if (waveText != null)
-            {
-                SetWaveTextPosition(true);
-                waveText.text = "WAVE COMPLETED!";
-            }
+                waveText.text = "WAVE " + currentWave + " COMPLETED!";
 
-            yield return new WaitForSeconds(2f);
-
-            if (currentWave < totalWaves)
-            {
-                yield return new WaitForSeconds(delayBetweenWaves);
-            }
+            yield return new WaitForSeconds(delayBetweenWaves);
         }
 
-        encounterCompleted = true;
-
-        if (waveText != null)
+        // Normal Battle Completion
+        if (!endlessMode)
         {
-            SetWaveTextPosition(true);
-            waveText.text = "ALL WAVES COMPLETED!";
+            encounterCompleted = true;
+
+            if (waveText != null)
+                waveText.text = "ALL WAVES COMPLETED!";
+
+            Debug.Log("SEMUA WAVE SELESAI!");
+
+            OnAllWavesCompleted?.Invoke();
         }
-
-        Debug.Log("SEMUA WAVE SELESAI!");
-
-        OnAllWavesCompleted?.Invoke();
     }
 }

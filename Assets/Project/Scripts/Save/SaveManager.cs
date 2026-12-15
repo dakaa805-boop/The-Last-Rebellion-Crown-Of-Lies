@@ -20,8 +20,14 @@ public class SaveManager : MonoBehaviour
 
     private string SavePath => CurrentSavePath;
 
-    public SaveData Data => saveData;
-
+    public SaveData Data
+    {
+        get
+        {
+            EnsureData();
+            return saveData;
+        }
+    }
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -134,6 +140,11 @@ public class SaveManager : MonoBehaviour
             saveData.questProgress.completedQuestIDs = new System.Collections.Generic.List<string>();
         if (saveData.areaProgress == null)
             saveData.areaProgress = new AreaProgressData();
+        if (saveData.endlessTrialProgress == null)
+        {
+            saveData.endlessTrialProgress =
+                new EndlessTrialProgress();
+        }
         if (saveData.areaProgress.unlockedAreas == null)
             saveData.areaProgress.unlockedAreas = new System.Collections.Generic.List<string>();
         if (saveData.areaProgress.completedAreas == null)
@@ -146,6 +157,7 @@ public class SaveManager : MonoBehaviour
             saveData.equipment = new System.Collections.Generic.List<SavedEquipmentSlot>();
         if (saveData.relics == null)
             saveData.relics = new System.Collections.Generic.List<SavedRelicSlot>();
+
     }
 
     private void CapturePlayerState()

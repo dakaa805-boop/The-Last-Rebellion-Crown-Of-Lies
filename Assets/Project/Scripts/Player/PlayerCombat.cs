@@ -6,7 +6,7 @@ public class PlayerCombat : MonoBehaviour
     [Header("Combat Settings")]
     [SerializeField] private int attackDamage = 10;
     [SerializeField] private int infusionBonusDamage = 10;
-    [SerializeField] private float attackRange = 0.8f;
+    [SerializeField] private float attackRange = 1.5f;
     [SerializeField] private float attackCooldown = 0.5f;
 
     [Header("References")]
@@ -49,8 +49,8 @@ public class PlayerCombat : MonoBehaviour
 
         nextAttackTime = Time.time + attackCooldown;
 
-        float safeAttackRange = Mathf.Max(0.1f, attackRange);
-        float hitRadius = safeAttackRange * 0.5f;
+        float safeAttackRange = Mathf.Max(1f, attackRange);
+        float hitRadius = safeAttackRange * 1f;
         Vector2 attackPosition =
             (Vector2)transform.position +
             playerController.FacingDirection * hitRadius;
@@ -92,8 +92,8 @@ public class PlayerCombat : MonoBehaviour
         if (playerController == null)
             return;
 
-        float safeAttackRange = Mathf.Max(0.1f, attackRange);
-        float hitRadius = safeAttackRange * 0.5f;
+        float safeAttackRange = Mathf.Max(1f, attackRange);
+        float hitRadius = safeAttackRange * 1f;
         Vector2 attackPosition =
             (Vector2)transform.position +
             playerController.FacingDirection * hitRadius;
