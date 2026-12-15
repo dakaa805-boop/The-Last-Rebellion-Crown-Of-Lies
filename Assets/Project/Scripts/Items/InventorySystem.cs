@@ -186,4 +186,54 @@ public class InventorySystem : MonoBehaviour
 
         return total;
     }
+
+    public List<SavedInventoryStack> CaptureItems()
+    {
+        List<SavedInventoryStack> result = new List<SavedInventoryStack>();
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot.IsEmpty() || string.IsNullOrWhiteSpace(slot.item.itemID))
+                continue;
+
+            result.Add(new SavedInventoryStack
+            {
+                itemID = slot.item.itemID,
+                quantity = slot.quantity
+            });
+        }
+
+        return result;
+    }
+
+    public void RestoreItems(IReadOnlyList<SavedInventoryStack> savedItems)
+    {
+        InitializeInventory();
+        foreach (InventorySlot slot in slots)
+            slot.Clear();
+
+        if (savedItems == null)
+        {
+            OnInventoryChanged?.Invoke();
+            return;
+        }
+
+        ItemDataCatalog catalog = ItemDataCatalog.Instance;
+        foreach (SavedInventoryStack saved in savedItems)
+        {
+            if (saved == null || saved.quantity <= 0)
+                continue;
+
+            ItemData item = catalog != null ? catalog.FindItem(saved.itemID) : null;
+            if (item == null)
+            {
+                Debug.LogWarning("Saved inventory item is missing from the catalog: " + saved.itemID);
+                continue;
+            }
+
+            if (!AddItem(item, saved.quantity))
+                Debug.LogWarning("Saved item did not fit the current inventory: " + saved.itemID);
+        }
+
+        OnInventoryChanged?.Invoke();
+    }
 }

@@ -94,20 +94,18 @@ public class AreaTransitionManager : MonoBehaviour
 
         // Find Spawn Point
         GameObject spawnPoint = GameObject.Find(targetSpawnPoint);
-
         if (spawnPoint == null)
-        {
-            Debug.LogError(
-                "Spawn Point tidak ditemukan: " + targetSpawnPoint
-            );
+            spawnPoint = GameObject.Find("PlayerSpawnPoint");
+        if (spawnPoint == null)
+            spawnPoint = GameObject.Find("PlayerSpawPoint");
+        if (spawnPoint == null)
+            spawnPoint = GameObject.Find("SpawnPoint_1");
 
-            player.SetMovementEnabled(true);
-            isTransitioning = false;
-            yield break;
-        }
-
-        // Move Player
-        player.transform.position = spawnPoint.transform.position;
+        // Keep the player's current position if this scene has no spawn marker.
+        if (spawnPoint != null)
+            player.transform.position = spawnPoint.transform.position;
+        else
+            Debug.LogWarning("Spawn marker not found; keeping the previous player position.");
 
         // Reset Rigidbody
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();

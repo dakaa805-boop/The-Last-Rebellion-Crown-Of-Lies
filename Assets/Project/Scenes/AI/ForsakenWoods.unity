@@ -961,7 +961,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 455908859}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa57db579ad894d44a19577290e5eb71, type: 3}
   m_Name: 
@@ -4340,7 +4340,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1595168282}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f95ae08870bcff44b238572a31ccb2c, type: 3}
   m_Name: 
@@ -4402,7 +4402,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1699719091}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b3cf562c5d7b77745a98ca16f23d6903, type: 3}
   m_Name: 
@@ -4438,7 +4438,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1731022613}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1064017e77a3cc43b9a4aa0601336b8, type: 3}
   m_Name: 
@@ -4744,6 +4744,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5708ed1ac5f52740ad583583201bd10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PersistentUI
+  persistentKey: dialogue-ui
 --- !u!1001 &104413692001953021
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4834,7 +4835,7 @@ PrefabInstance:
       objectReference: {fileID: 1923816823}
     - target: {fileID: 2254916993714328483, guid: 4dc2de021a0127546a9754d1815e41a2, type: 3}
       propertyPath: infusionDuration
-      value: 10000
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3804408893559547840, guid: 4dc2de021a0127546a9754d1815e41a2, type: 3}
       propertyPath: m_LocalPosition.x

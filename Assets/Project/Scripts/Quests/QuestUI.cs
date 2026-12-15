@@ -97,7 +97,7 @@ public class QuestUI : MonoBehaviour
         if (questManager == null ||
             questManager.ActiveQuests.Count == 0)
         {
-            CreateText("NO ACTIVE QUEST", 20, true, goldColor);
+            CreateText("TIDAK ADA QUEST AKTIF", 20, true, goldColor);
             return;
         }
 
@@ -115,7 +115,7 @@ public class QuestUI : MonoBehaviour
                 descriptionColor
             );
 
-            CreateText("OBJECTIVES", 17, true, goldColor);
+            CreateText("TUJUAN", 17, true, goldColor);
 
             if (quest.objectives == null)
                 continue;

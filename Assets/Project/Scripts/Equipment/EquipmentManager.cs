@@ -8,6 +8,8 @@ public class EquipmentManager : MonoBehaviour
     [SerializeField]
     private List<EquipmentSlot> equipmentSlots = new List<EquipmentSlot>();
 
+    [SerializeField] private EquipmentData[] startingEquipment;
+
     private CharacterStats characterStats;
 
     private void Awake()
@@ -110,6 +112,8 @@ public class EquipmentManager : MonoBehaviour
 
         slot.Equip(equipment);
         RecalculateEquipmentStats();
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.SaveGame();
 
         Debug.Log("Equipped from inventory: " + equipment.equipmentName);
 
@@ -141,6 +145,8 @@ public class EquipmentManager : MonoBehaviour
 
         slot.Unequip();
         RecalculateEquipmentStats();
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.SaveGame();
 
         Debug.Log("Unequipped to inventory: " + equipment.equipmentName);
 
@@ -187,5 +193,76 @@ public class EquipmentManager : MonoBehaviour
             $"Final Attack: {characterStats.AttackDamage} | " +
             $"Final Attack: {characterStats.MovementSpeed}"
         );
+    }
+
+    public List<SavedEquipmentSlot> CaptureEquipment()
+    {
+        List<SavedEquipmentSlot> result = new List<SavedEquipmentSlot>();
+        foreach (EquipmentSlot slot in equipmentSlots)
+        {
+            if (slot == null || slot.IsEmpty() || slot.equippedItem == null)
+                continue;
+
+            result.Add(new SavedEquipmentSlot
+            {
+                slotType = (int)slot.slotType,
+                equipmentID = slot.equippedItem.equipmentID
+            });
+        }
+
+        return result;
+    }
+
+    public void RestoreEquipment(IReadOnlyList<SavedEquipmentSlot> savedSlots)
+    {
+        InitializeSlots();
+        foreach (EquipmentSlot slot in equipmentSlots)
+            slot.Unequip();
+
+        ItemDataCatalog catalog = ItemDataCatalog.Instance;
+        if (savedSlots != null && catalog != null)
+        {
+            foreach (SavedEquipmentSlot saved in savedSlots)
+            {
+                if (saved == null || !System.Enum.IsDefined(typeof(EquipmentType), saved.slotType))
+                    continue;
+
+                EquipmentData equipment = catalog.FindEquipment(saved.equipmentID);
+                EquipmentType type = (EquipmentType)saved.slotType;
+                EquipmentSlot slot = equipmentSlots.Find(candidate => candidate.slotType == type);
+                if (equipment == null || slot == null || equipment.equipmentType != type)
+                {
+                    Debug.LogWarning("Saved equipment could not be restored: " + saved.equipmentID);
+                    continue;
+                }
+
+                slot.Equip(equipment);
+            }
+        }
+
+        RecalculateEquipmentStats();
+    }
+
+    public void ResetForNewGame()
+    {
+        InitializeSlots();
+        foreach (EquipmentSlot slot in equipmentSlots)
+            slot.Unequip();
+
+        if (startingEquipment != null)
+        {
+            foreach (EquipmentData equipment in startingEquipment)
+            {
+                if (equipment == null)
+                    continue;
+
+                EquipmentSlot slot = equipmentSlots.Find(
+                    candidate => candidate.slotType == equipment.equipmentType);
+                if (slot != null)
+                    slot.Equip(equipment);
+            }
+        }
+
+        RecalculateEquipmentStats();
     }
 }

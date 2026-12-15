@@ -16,8 +16,8 @@ MonoBehaviour:
   dialogueTitle: Liem Warning
   dialogueLines:
   - speakerName: Liem
-    dialogueText: '"Sepertinya keberadaanmu sudah diketahui oleh kerajaan."'
+    dialogueText: Sepertinya keberadaanmu sudah diketahui kerajaan.
   - speakerName: MC
-    dialogueText: '"Apa maksudmu? Siapa yang mencari ku?"'
+    dialogueText: Maksudmu apa? Siapa yang mencariku?
   - speakerName: Liem
-    dialogueText: '"Royal Assassins. Bersiaplah, mereka mungkin sudah menemukan tempat ini."'
+    dialogueText: Para Pembunuh Kerajaan. Bersiaplah, mereka mungkin sudah menemukan tempat ini.

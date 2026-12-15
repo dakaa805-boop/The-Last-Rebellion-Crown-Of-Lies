@@ -9619,6 +9619,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5708ed1ac5f52740ad583583201bd10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PersistentUI
+  persistentKey: gameplay-hud
 --- !u!1 &8352844822640364679
 GameObject:
   m_ObjectHideFlags: 0

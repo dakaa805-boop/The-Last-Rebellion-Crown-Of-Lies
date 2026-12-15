@@ -26,6 +26,8 @@ public class ItemPickup : MonoBehaviour
         if (success)
         {
             Debug.Log("Picked up: " + itemData.itemName);
+            if (SaveManager.Instance != null)
+                SaveManager.Instance.SaveGame();
             Destroy(gameObject);
         }
         Debug.Log("Inventory ID: " + inventory.GetEntityId());

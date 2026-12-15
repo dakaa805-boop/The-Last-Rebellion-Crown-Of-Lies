@@ -44,6 +44,19 @@ public class PlayerMagic : MonoBehaviour
         Debug.Log("Player Mana: " + currentMana);
     }
 
+    public void ApplySavedMana(float amount)
+    {
+        currentMana = Mathf.Clamp(amount, 0f, maxMana);
+    }
+
+    public void ResetForNewGame()
+    {
+        currentMana = maxMana;
+        infusionEndTime = 0f;
+        if (playerCombat != null)
+            playerCombat.SetArcaneInfusion(false);
+    }
+
     public bool IsInfused => Time.time < infusionEndTime;
 
     private void Update()

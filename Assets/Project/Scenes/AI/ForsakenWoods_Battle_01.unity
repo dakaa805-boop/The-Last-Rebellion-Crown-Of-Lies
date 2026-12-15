@@ -274,6 +274,7 @@ MonoBehaviour:
   battleID: BATTLE_001
   completedAreaID: ForsakenWoods_Battle_01
   nextAreaID: ForsakenWoods_03
+  completeChapterID: CHAPTER_01
 --- !u!1 &721353777
 GameObject:
   m_ObjectHideFlags: 0

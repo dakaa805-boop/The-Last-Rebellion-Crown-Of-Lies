@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using System.Collections;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -15,6 +14,8 @@ public class MainMenuManager : MonoBehaviour
 
     [Header("Game Settings")]
     [SerializeField] private string firstGameplayScene = "ForsakenWoods";
+    [SerializeField] private string firstQuestID = "QUEST_001";
+    [SerializeField] private string loginSceneName = "Login";
     [SerializeField] private UnityEngine.UI.Button continueButton;
 
     [Header("Player Setup")]
@@ -26,12 +27,10 @@ public class MainMenuManager : MonoBehaviour
         if (settingsPanel != null)
             settingsPanel.SetActive(false);
 
-        UpdateContinueButton();
-    }
+        if (!RequireLogin())
+            return;
 
-    private void Awake()
-    {
-        DontDestroyOnLoad(gameObject);
+        UpdateContinueButton();
     }
 
     public void OpenSettings()
@@ -64,8 +63,9 @@ public class MainMenuManager : MonoBehaviour
             AudioManager.Instance.SetSFXVolume(value);
     }
 
-    public void StartNewGame()
+    public async void StartNewGame()
     {
+        if (!RequireLogin()) return;
         if (SaveManager.Instance == null)
         {
             Debug.LogError("SaveManager tidak ditemukan!");
@@ -74,11 +74,26 @@ public class MainMenuManager : MonoBehaviour
 
         SaveManager.Instance.DeleteSave();
 
-        SceneManager.LoadScene(firstGameplayScene);
+        if (QuestManager.Instance != null)
+        {
+            QuestManager.Instance.ResetForNewGame();
+            QuestManager.Instance.AcceptQuestByID(firstQuestID);
+        }
+        if (StoryManager.Instance != null)
+            StoryManager.Instance.ResetForNewGame();
+
+        if (AccountDatabase.IsUnityAccount)
+            await UnityCloudSaveSync.DeleteAsync();
+
+        if (GameBootstrapper.Instance != null)
+            GameBootstrapper.Instance.BeginNewGame(firstGameplayScene, playerPrefab, playerSpawnPointName);
+        else
+            Debug.LogError("GameBootstrapper tidak ditemukan!");
     }
 
     public void ContinueGame()
     {
+        if (!RequireLogin()) return;
         if (SaveManager.Instance == null)
         {
             Debug.LogError("SaveManager tidak ditemukan!");
@@ -107,35 +122,10 @@ public class MainMenuManager : MonoBehaviour
             return;
         }
 
-        StartCoroutine(LoadContinueScene(lastArea));
-    }
-
-    private IEnumerator LoadContinueScene(string sceneName)
-    {
-        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
-
-        while (!operation.isDone)
-        {
-            yield return null;
-        }
-
-        // Check whether a Player already exists.
-        if (PlayerController.Instance == null)
-        {
-            GameObject spawnPoint = GameObject.Find(playerSpawnPointName);
-
-            Vector3 spawnPosition = spawnPoint != null
-                ? spawnPoint.transform.position
-                : Vector3.zero;
-
-            Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
-
-            Debug.Log("Player berhasil dibuat dari Prefab!");
-        }
+        if (GameBootstrapper.Instance != null)
+            GameBootstrapper.Instance.BeginContinueGame(lastArea, playerPrefab, playerSpawnPointName);
         else
-        {
-            Debug.Log("Player sudah tersedia.");
-        }
+            Debug.LogError("GameBootstrapper tidak ditemukan!");
     }
 
     private void UpdateContinueButton()
@@ -149,5 +139,14 @@ public class MainMenuManager : MonoBehaviour
 
         continueButton.interactable =
             !string.IsNullOrEmpty(lastArea);
+    }
+
+    private bool RequireLogin()
+    {
+        if (!string.IsNullOrEmpty(AccountDatabase.CurrentUsername))
+            return true;
+
+        SceneManager.LoadScene(loginSceneName);
+        return false;
     }
 }

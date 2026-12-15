@@ -107,6 +107,8 @@ public class RelicManager : MonoBehaviour
         equippedRelics[slotIndex] = item;
 
         RecalculateRelicStats();
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.SaveGame();
 
         Debug.Log(
             $"Equipped Relic: {item.relicData.relicName} " +
@@ -142,6 +144,8 @@ public class RelicManager : MonoBehaviour
         equippedRelics[slotIndex] = null;
 
         RecalculateRelicStats();
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.SaveGame();
 
         Debug.Log(
             $"Unequipped Relic: {item.relicData.relicName}");
@@ -260,5 +264,58 @@ public class RelicManager : MonoBehaviour
             $"Magic: +{magic} | " +
             $"Defense: +{defense} | " +
             $"Speed: +{movementSpeed}");
+    }
+
+    public System.Collections.Generic.List<SavedRelicSlot> CaptureRelics()
+    {
+        System.Collections.Generic.List<SavedRelicSlot> result =
+            new System.Collections.Generic.List<SavedRelicSlot>();
+
+        for (int i = 0; i < equippedRelics.Length; i++)
+        {
+            ItemData item = equippedRelics[i];
+            if (item == null || string.IsNullOrWhiteSpace(item.itemID))
+                continue;
+
+            result.Add(new SavedRelicSlot { slotIndex = i, itemID = item.itemID });
+        }
+
+        return result;
+    }
+
+    public void RestoreRelics(System.Collections.Generic.IReadOnlyList<SavedRelicSlot> savedSlots)
+    {
+        DeactivateActiveRelic();
+        for (int i = 0; i < equippedRelics.Length; i++)
+            equippedRelics[i] = null;
+
+        ItemDataCatalog catalog = ItemDataCatalog.Instance;
+        if (savedSlots != null && catalog != null)
+        {
+            foreach (SavedRelicSlot saved in savedSlots)
+            {
+                if (saved == null || !IsValidSlot(saved.slotIndex))
+                    continue;
+
+                ItemData item = catalog.FindItem(saved.itemID);
+                if (item == null || item.itemType != ItemType.Relic || item.relicData == null)
+                {
+                    Debug.LogWarning("Saved relic could not be restored: " + saved.itemID);
+                    continue;
+                }
+
+                equippedRelics[saved.slotIndex] = item;
+            }
+        }
+
+        RecalculateRelicStats();
+    }
+
+    public void ResetForNewGame()
+    {
+        DeactivateActiveRelic();
+        for (int i = 0; i < equippedRelics.Length; i++)
+            equippedRelics[i] = null;
+        RecalculateRelicStats();
     }
 }

@@ -137,21 +137,24 @@ public class EnemyHealth : MonoBehaviour, IDamageable
                 Debug.LogError("BOSS VICTORY PANEL IS NULL!");
             }
 
-            Transform parent = bossVictoryPanel.transform.parent;
-
-            while (parent != null)
+            if (bossVictoryPanel != null)
             {
+                Transform parent = bossVictoryPanel.transform.parent;
+
+                while (parent != null)
+                {
+                    Debug.Log(
+                        parent.name + " Active: " + parent.gameObject.activeSelf
+                    );
+
+                    parent = parent.parent;
+                }
+
                 Debug.Log(
-                    parent.name + " Active: " + parent.gameObject.activeSelf
+                    "Final Active In Hierarchy: " +
+                    bossVictoryPanel.activeInHierarchy
                 );
-
-                parent = parent.parent;
             }
-
-            Debug.Log(
-                "Final Active In Hierarchy: " +
-                bossVictoryPanel.activeInHierarchy
-            );
         }
 
         if (playerCurrency != null)

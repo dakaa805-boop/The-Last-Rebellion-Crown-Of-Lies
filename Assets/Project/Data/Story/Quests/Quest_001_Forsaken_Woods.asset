@@ -10,25 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 707e76e6d5e70884cb287f349116a9e7, type: 3}
-  m_Name: Quest_001_Template
+  m_Name: Quest_001_Forsaken_Woods
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   questID: QUEST_001
-  questTitle: A New Beginning
-  questDescription: A new journey begins.
+  questTitle: Bertahan di Hutan Terlupakan
+  questDescription: Temukan Liem, hadapi para pemburu kerajaan, dan cari jalan keluar dari Forsaken Woods.
   isMainQuest: 1
   objectives:
   - objectiveID: OBJ_001
-    description: Talk to Liem
+    description: Bicara dengan Liem
     objectiveType: 0
     targetID: NPC_LIEM
     requiredAmount: 1
   - objectiveID: OBJ_002
-    description: 'Defeat 3 Royal Assassins '
+    description: Kalahkan 3 pemburu kerajaan
     objectiveType: 1
     targetID: ENEMY_ROYAL_ASSASSIN
     requiredAmount: 3
   - objectiveID: OBJ_003
-    description: Reach the Forest
+    description: Temukan jalan keluar hutan
     objectiveType: 3
     targetID: LOCATION_FOREST
     requiredAmount: 1

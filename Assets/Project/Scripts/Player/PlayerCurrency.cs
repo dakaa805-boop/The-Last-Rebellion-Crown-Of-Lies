@@ -85,6 +85,18 @@ public class PlayerCurrency : MonoBehaviour
         return currentGold;
     }
 
+    public void ApplySavedGold(int amount)
+    {
+        currentGold = Mathf.Max(0, amount);
+        UpdateGoldUI();
+    }
+
+    public void ResetForNewGame()
+    {
+        currentGold = Mathf.Max(0, startingGold);
+        UpdateGoldUI();
+    }
+
     private void UpdateGoldUI()
     {
         if (goldText != null)

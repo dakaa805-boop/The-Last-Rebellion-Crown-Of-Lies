@@ -14,6 +14,7 @@ public class InventoryUI : MonoBehaviour
 
     private InventorySlotUI[] slotUI;
     private InventorySlotUI selectedSlot;
+    private bool isInitialized;
     public event System.Action<ItemData> OnEquipmentSelected;
     public event Action<ItemData> OnRelicSelected;
 
@@ -24,8 +25,7 @@ public class InventoryUI : MonoBehaviour
             inventory.OnInventoryChanged += RefreshInventory;
         }
 
-        // Refresh hanya jika slot sudah dibuat.
-        if (slotUI != null && inventory != null)
+        if (isInitialized && inventory != null)
         {
             RefreshInventory();
         }
@@ -53,6 +53,7 @@ public class InventoryUI : MonoBehaviour
         }
 
         CreateSlots();
+        isInitialized = true;
         RefreshInventory();
     }
 
@@ -100,13 +101,16 @@ public class InventoryUI : MonoBehaviour
     {
         Debug.Log("INVENTORY UI REFRESH CALLED");
 
-        if (slotUI == null || inventory == null)
+        if (inventory == null)
         {
-            Debug.LogWarning(
-                "Inventory UI belum siap atau Inventory kosong!"
-            );
+            Debug.LogWarning("InventoryUI cannot refresh because InventorySystem is missing.");
             return;
         }
+
+        // Inventory events can arrive before Start has created the slot views.
+        // Start performs a full refresh once initialization is complete.
+        if (!isInitialized || slotUI == null)
+            return;
 
         Debug.Log("Inventory ID: " + inventory.GetEntityId());
 

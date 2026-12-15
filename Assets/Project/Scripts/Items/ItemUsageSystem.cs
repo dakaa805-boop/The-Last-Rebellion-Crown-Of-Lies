@@ -55,6 +55,8 @@ public class ItemUsageSystem : MonoBehaviour
         inventory.RemoveItem(item, 1);
 
         Debug.Log("Item digunakan: " + item.itemName);
+        if (SaveManager.Instance != null)
+            SaveManager.Instance.SaveGame();
         return true;
     }
 }

@@ -207,9 +207,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   attackDamage: 10
-  infusionBonusDamage: 107
-  attackRange: 0
-  attackCooldown: 0
+  infusionBonusDamage: 10
+  attackRange: 0.8
+  attackCooldown: 0.5
   playerController: {fileID: 8505344757056922207}
   characterStats: {fileID: 9158204711901072129}
 --- !u!114 &2254916993714328483
@@ -228,8 +228,8 @@ MonoBehaviour:
   currentMana: 100
   manaRegen: 5
   fireballPrefab: {fileID: 1784801834495317911, guid: c2137bb236a676a4eb515cfb12a4c0b1, type: 3}
-  fireballCost: 2
-  fireballCooldown: 0.1
+  fireballCost: 20
+  fireballCooldown: 1.5
   fireballSpawnDistance: 0.7
   baseFireballDamage: 15
   infusionBonusDamage: 10
@@ -250,7 +250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f0f43679d47da6439653f11276d110e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 1000
+  maxHealth: 100
   currentHealth: 100
   characterStats: {fileID: 0}
   healthBar: {fileID: 0}
@@ -279,7 +279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1979258c85862145b19cd3560a0ce1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCurrency
-  startingGold: 100000000
+  startingGold: 0
   goldText: {fileID: 0}
 --- !u!114 &6726857477064666685
 MonoBehaviour:
@@ -373,6 +373,9 @@ MonoBehaviour:
     equippedItem: {fileID: 11400000, guid: dbbb32d089ac47b4b91639ee527a57ea, type: 2}
   - slotType: 2
     equippedItem: {fileID: 11400000, guid: ff7a56813daaa5b4bb2cfc46249429b9, type: 2}
+  startingEquipment:
+  - {fileID: 11400000, guid: dbbb32d089ac47b4b91639ee527a57ea, type: 2}
+  - {fileID: 11400000, guid: ff7a56813daaa5b4bb2cfc46249429b9, type: 2}
 --- !u!114 &1540793065755417231
 MonoBehaviour:
   m_ObjectHideFlags: 0

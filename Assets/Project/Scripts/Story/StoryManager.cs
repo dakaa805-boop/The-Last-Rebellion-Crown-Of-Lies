@@ -203,6 +203,21 @@ public class StoryManager : MonoBehaviour
         UnlockNextChapter();
     }
 
+    public void ResetForNewGame()
+    {
+        storyProgress = new StoryProgress
+        {
+            completedChapterIDs = new string[0],
+            completedDialogueIDs = new string[0]
+        };
+        CurrentChapter = null;
+
+        if (storyData != null && storyData.chapters != null && storyData.chapters.Count > 0)
+            StartFirstChapter();
+        else
+            SaveStoryProgress();
+    }
+
     private void UnlockNextChapter()
     {
         int nextIndex =

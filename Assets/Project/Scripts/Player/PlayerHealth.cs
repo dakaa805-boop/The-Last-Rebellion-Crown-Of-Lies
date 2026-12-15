@@ -127,6 +127,32 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void ApplySavedHealth(int savedHealth)
+    {
+        if (characterStats != null)
+            maxHealth = characterStats.MaxHealth;
+
+        currentHealth = Mathf.Clamp(savedHealth, 1, maxHealth);
+        lastKnownMaxHealth = maxHealth;
+        isDead = false;
+        Time.timeScale = 1f;
+        UpdateHealthBar();
+    }
+
+    public void ResetForNewGame()
+    {
+        if (characterStats != null)
+            maxHealth = characterStats.MaxHealth;
+
+        currentHealth = maxHealth;
+        lastKnownMaxHealth = maxHealth;
+        isDead = false;
+        Time.timeScale = 1f;
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+        UpdateHealthBar();
+    }
+
     private void Die()
     {
         isDead = true;

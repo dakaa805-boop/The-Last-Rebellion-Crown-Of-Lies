@@ -104,6 +104,18 @@ public class QuestManager : MonoBehaviour
         return true;
     }
 
+    public bool AcceptQuestByID(string questID)
+    {
+        QuestData quest = FindQuestData(questID);
+        if (quest == null)
+        {
+            Debug.LogError("Quest asset not found: " + questID);
+            return false;
+        }
+
+        return AcceptQuest(quest);
+    }
+
     private void CreateObjectiveProgress(QuestData quest)
     {
         List<QuestObjectiveProgress> progressList =
@@ -437,6 +449,14 @@ public class QuestManager : MonoBehaviour
             " | Completed: " +
             completedQuests.Count
         );
+    }
+
+    public void ResetForNewGame()
+    {
+        activeQuests.Clear();
+        completedQuests.Clear();
+        objectiveProgress.Clear();
+        SaveQuestProgress();
     }
 
     private QuestData FindQuestData(string questID)

@@ -1778,6 +1778,8 @@ MonoBehaviour:
   musicVolumeSlider: {fileID: 1074351713}
   sfxVolumeSlider: {fileID: 938943160}
   firstGameplayScene: ForsakenWoods
+  firstQuestID: QUEST_001
+  loginSceneName: Login
   continueButton: {fileID: 2121390328}
   playerPrefab: {fileID: 6159752231060524195, guid: 4dc2de021a0127546a9754d1815e41a2, type: 3}
   playerSpawnPointName: PlayerSpawnPoint
@@ -2351,7 +2353,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1057629967}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f95ae08870bcff44b238572a31ccb2c, type: 3}
   m_Name: 
@@ -2525,6 +2527,7 @@ MonoBehaviour:
   dialogueManager: {fileID: 2033043941}
   storyManager: {fileID: 1057629970}
   questManager: {fileID: 1840949065}
+  persistentGameplayUiPrefab: {fileID: 8170156268807390694, guid: 6cd179e12b25a6147b7df9949bc7d394, type: 3}
 --- !u!1 &1143667949
 GameObject:
   m_ObjectHideFlags: 0

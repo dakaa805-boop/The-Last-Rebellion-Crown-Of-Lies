@@ -1,5 +1,6 @@
 
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
@@ -22,6 +23,16 @@ public class SaveData
     public int gold;
     public bool hasGoldData;
 
+    [Header("Player State")]
+    public bool hasPlayerState;
+    public int playerHealth;
+    public float playerMana;
+
+    [Header("Inventory and Equipment")]
+    public List<SavedInventoryStack> inventory = new List<SavedInventoryStack>();
+    public List<SavedEquipmentSlot> equipment = new List<SavedEquipmentSlot>();
+    public List<SavedRelicSlot> relics = new List<SavedRelicSlot>();
+
     public SaveData()
     {
         storyProgress = new StoryProgress();
@@ -29,4 +40,25 @@ public class SaveData
         areaProgress = new AreaProgressData();
     
     }
+}
+
+[Serializable]
+public class SavedInventoryStack
+{
+    public string itemID;
+    public int quantity;
+}
+
+[Serializable]
+public class SavedEquipmentSlot
+{
+    public int slotType;
+    public string equipmentID;
+}
+
+[Serializable]
+public class SavedRelicSlot
+{
+    public int slotIndex;
+    public string itemID;
 }

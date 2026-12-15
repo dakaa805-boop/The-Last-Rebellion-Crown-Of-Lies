@@ -86,6 +86,37 @@ public class PlayerController : MonoBehaviour
             (movementEnabled ? "Enabled" : "Disabled"));
     }
 
+    public void ResetForNewGame()
+    {
+        InventorySystem inventory = GetComponent<InventorySystem>();
+        EquipmentManager equipment = GetComponent<EquipmentManager>();
+        RelicManager relics = GetComponent<RelicManager>();
+        PlayerMagic magic = GetComponent<PlayerMagic>();
+        PlayerCurrency currency = GetComponent<PlayerCurrency>();
+        PlayerHealth health = GetComponent<PlayerHealth>();
+
+        if (inventory != null)
+            inventory.RestoreItems(new System.Collections.Generic.List<SavedInventoryStack>());
+        if (equipment != null)
+            equipment.ResetForNewGame();
+        if (relics != null)
+            relics.ResetForNewGame();
+        if (magic != null)
+            magic.ResetForNewGame();
+        if (currency != null)
+            currency.ResetForNewGame();
+        if (health != null)
+            health.ResetForNewGame();
+
+        FacingDirection = Vector2.down;
+        SetMovementEnabled(true);
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+        }
+    }
+
     private void OnDestroy()
     {
         if (Instance == this)

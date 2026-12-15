@@ -16,8 +16,8 @@ MonoBehaviour:
   dialogueTitle: Liem Introduction
   dialogueLines:
   - speakerName: Liem
-    dialogueText: Well, well, well... what have we got here?
-  - speakerName: Mc
-    dialogueText: Dimana aku? Siapa kamu?
+    dialogueText: Wah, wah... siapa yang kita temukan ini?
+  - speakerName: MC
+    dialogueText: Di mana aku? Siapa kau?
   - speakerName: Liem
-    dialogueText: sepertinya kau perlu bantuan nak, aku Liem, siapa nama mu?
+    dialogueText: Sepertinya kau butuh bantuan, Nak. Aku Liem. Siapa namamu?

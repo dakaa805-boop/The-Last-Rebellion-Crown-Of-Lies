@@ -18,6 +18,9 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private string completedAreaID = "ForsakenWoods_Battle_01";
     [SerializeField] private string nextAreaID = "ForsakenWoods_03";
 
+    [Header("Story")]
+    [SerializeField] private string completeChapterID = "CHAPTER_01";
+
     private bool battleFinished;
 
     private void Start()
@@ -67,6 +70,15 @@ public class BattleManager : MonoBehaviour
         else
         {
             Debug.LogError("SaveManager tidak ditemukan!");
+        }
+
+        StoryChapter currentChapter = StoryManager.Instance != null
+            ? StoryManager.Instance.CurrentChapter
+            : null;
+        if (currentChapter != null &&
+            currentChapter.chapterID == completeChapterID)
+        {
+            StoryManager.Instance.CompleteCurrentChapter();
         }
 
         Invoke(nameof(LoadNextScene), 3f);

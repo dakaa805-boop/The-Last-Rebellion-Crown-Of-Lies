@@ -16,6 +16,6 @@ MonoBehaviour:
   dialogueTitle: Liem Follow-up
   dialogueLines:
   - speakerName: MC
-    dialogueText: My name is...
+    dialogueText: Namaku...
   - speakerName: Liem
-    dialogueText: Interesting. Tell me, do you remember what happened in the forest?
+    dialogueText: Menarik. Apa kau masih ingat kejadian di hutan?

@@ -8,6 +8,7 @@ public class BossAttack : MonoBehaviour
     [SerializeField] private int attackDamage = 25;
     [SerializeField] private float attackRange = 1.5f;
     [SerializeField] private float attackCooldown = 2f;
+    [SerializeField] private float heavySlashWindup = 0.45f;
 
     [Header("Crushing Strike Settings")]
     [SerializeField] private int crushingDamage = 40;
@@ -105,16 +106,43 @@ public class BossAttack : MonoBehaviour
     private void HeavySlash()
     {
         nextAttackTime = Time.time + attackCooldown;
+        StartCoroutine(HeavySlashRoutine());
+    }
 
-        playerHealth.TakeDamage(attackDamage);
+    private IEnumerator HeavySlashRoutine()
+    {
+        isAttacking = true;
 
-        if (cameraShake != null)
-            cameraShake.Shake(0.12f, 0.04f);
+        if (bossAI != null)
+            bossAI.SetMovementEnabled(false);
 
-        if (heavySlashEffect != null)
-            StartCoroutine(ShowHeavySlashEffect());
+        if (chargeVisual != null)
+            chargeVisual.BeginCharge();
 
-        Debug.Log("Boss used Heavy Slash! Damage: " + attackDamage);
+        yield return new WaitForSeconds(heavySlashWindup);
+
+        if (chargeVisual != null)
+            chargeVisual.EndCharge();
+
+        if (player != null && playerHealth != null &&
+            Vector2.Distance(transform.position, player.position) <= attackRange)
+        {
+            playerHealth.TakeDamage(attackDamage);
+
+            if (cameraShake != null)
+                cameraShake.Shake(0.12f, 0.04f);
+
+            if (heavySlashEffect != null)
+                StartCoroutine(ShowHeavySlashEffect());
+
+            Debug.Log("Boss used Heavy Slash! Damage: " + attackDamage);
+        }
+        else
+        {
+            Debug.Log("Heavy Slash missed!");
+        }
+
+        FinishSpecialAttack();
     }
 
     private IEnumerator CrushingStrike()

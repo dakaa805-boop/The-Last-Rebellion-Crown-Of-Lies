@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerCombat : MonoBehaviour
@@ -48,15 +49,14 @@ public class PlayerCombat : MonoBehaviour
 
         nextAttackTime = Time.time + attackCooldown;
 
+        float safeAttackRange = Mathf.Max(0.1f, attackRange);
+        float hitRadius = safeAttackRange * 0.5f;
         Vector2 attackPosition =
             (Vector2)transform.position +
-            playerController.FacingDirection * attackRange;
+            playerController.FacingDirection * hitRadius;
 
         Collider2D[] hitEnemies =
-            Physics2D.OverlapCircleAll(attackPosition, 10.5f);
-
-
-        // Debug.Log("Sword detected colliders: " + hitEnemies.Length);
+            Physics2D.OverlapCircleAll(attackPosition, hitRadius);
 
 
         int totalDamage = characterStats != null
@@ -68,10 +68,10 @@ public class PlayerCombat : MonoBehaviour
             totalDamage += infusionBonusDamage;
         }
 
+        HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
+
         foreach (Collider2D enemy in hitEnemies)
         {
-            // Debug.Log("Sword detected: " + enemy.name);
-
             IDamageable target =
                 enemy.GetComponent<IDamageable>();
 
@@ -80,14 +80,9 @@ public class PlayerCombat : MonoBehaviour
                 target = enemy.GetComponentInParent<IDamageable>();
             }
 
-            if (target != null)
+            if (target != null && damagedTargets.Add(target))
             {
-                // Debug.Log("IDamageable found: " + enemy.name);
                 target.TakeDamage(totalDamage);
-            }
-            else
-            {
-                // Debug.LogWarning("IDamageable NOT FOUND: " + enemy.name);
             }
         }
     }
@@ -97,12 +92,14 @@ public class PlayerCombat : MonoBehaviour
         if (playerController == null)
             return;
 
+        float safeAttackRange = Mathf.Max(0.1f, attackRange);
+        float hitRadius = safeAttackRange * 0.5f;
         Vector2 attackPosition =
             (Vector2)transform.position +
-            playerController.FacingDirection * attackRange;
+            playerController.FacingDirection * hitRadius;
 
         Gizmos.color = isInfused ? Color.cyan : Color.red;
-        Gizmos.DrawWireSphere(attackPosition, 10.5f);
+        Gizmos.DrawWireSphere(attackPosition, hitRadius);
 
     }
 }
